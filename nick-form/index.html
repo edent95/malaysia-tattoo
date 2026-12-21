@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>給 Nick 的 25 題</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2ecdf;--ink:#151310;--muted:#6b6459;--hair:rgba(21,19,16,.24);--red:#b5382c;--card:#faf6ec;
+  --display:'Oswald','Arial Narrow',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'Noto Serif TC','Songti TC',serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#0e0e0e;--ink:#ede7da;--muted:#a09889;--hair:rgba(237,231,218,.26);--red:#e0604f;--card:#1b1a17}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.7}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.app{max-width:600px;min-height:100vh;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:0 20px}
+header{padding:16px 0 12px;position:sticky;top:0;background:var(--paper);z-index:2}
+.top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.top button{background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+.bar{height:3px;background:var(--hair);margin-top:10px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+main{flex:1;padding:24px 0 32px}
+h1{font-size:30px;line-height:1.35;font-weight:600;text-wrap:balance}
+h1:focus{outline:none}
+.must{display:inline-block;font-size:14px;color:var(--red);margin-bottom:8px}
+.opt{color:var(--muted)}
+.hint{color:var(--muted);font-size:16px;margin-top:8px}
+.body{margin-top:24px;display:grid;gap:12px}
+.pick{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 16px;text-align:left;background:var(--card);border:1px solid var(--hair);cursor:pointer}
+.pick::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:50%}
+.pick.many::before{border-radius:3px}
+.pick[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick[aria-checked="true"]::before{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 3px var(--card)}
+label{display:grid;gap:6px;font-size:16px}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--hair);border-radius:0;padding:12px 14px;font-size:17px}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
+footer{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--hair);padding:12px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.btn{min-height:52px;padding:0 20px;border:1px solid var(--ink);background:none;cursor:pointer;font-size:17px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper);flex:1}
+.warn{color:var(--red);font-size:16px}
+.intro p{margin-top:16px}
+.sum{margin-top:20px}
+.sum h2{font-size:17px;margin:28px 0 4px;font-weight:600}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hair);padding:12px 0;cursor:pointer}
+.row span{display:block;color:var(--muted);font-size:15px;line-height:1.5}
+.row b{font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere}
+.row b.none{color:var(--muted)}
+.row b.need{color:var(--red)}
+.send{display:grid;gap:10px;margin-top:20px}
+.plain{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--muted);cursor:pointer;padding:12px 0;justify-self:start}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header id="head" hidden>
+    <div class="top"><span id="where"></span><button type="button" id="toSum">看全部答案</button></div>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  </header>
+  <main id="main"></main>
+  <footer id="foot" hidden><button type="button" class="btn" id="back">上一題</button><button type="button" class="btn solid" id="next">下一題</button></footer>
+</div>
+<script>
+(function () {
+  /* q: question, must: required, hint, one / many: choices, f: text fields [label, placeholder, long?] */
+  var GROUPS = [
+    ['找到你、聯絡你', [
+      { must: 1, q: '你有沒有 Google 商家檔案？', hint: '就是在 Google 地圖上搜得到你的工作室。', one: ['有', '沒有', '不確定'] },
+      { must: 1, q: '工作室在家裡，Google 地圖上可以顯示什麼？', one: ['完整地址', '只顯示地區', '都不要顯示'] },
+      { must: 1, q: '要不要在網站放 WhatsApp？', one: ['要', '不要，Insta 就好'], ask: '要', f: [['要放的話，號碼是', '012-345 6789', 0, 'tel']] },
+      { q: '哪幾天、幾點到幾點接客？', f: [['', '例：星期二到星期日，12pm 到 8pm']] },
+      { q: '客人多數用什麼語言找你？', hint: '可以選多個。', many: ['中文', '英文', '馬來文'] }
+    ]],
+    ['價錢', [
+      { must: 1, q: '最低消費多少？', f: [['', '例：RM 200', 0]] },
+      { must: 1, q: '你怎麼算錢？', hint: '可以選多個。', many: ['按小時', '按圖', '按次'], f: [['大概多少', '例：一小時 RM 300']] },
+      { q: '細線的圖，這三種大小大概多少？', f: [['5cm', 'RM'], ['10cm', 'RM'], ['手掌大', 'RM']] },
+      { q: '訂金和補色怎麼算？', f: [['訂金多少', 'RM'], ['改期或取消怎麼算', '例：3 天前講可以改'], ['補色免費嗎，包多久', '例：3 個月內免費一次']] },
+      { must: 1, q: '這些價錢可以公開嗎？', one: ['可以公開', '只寫範圍', '可以用，但不要寫我的名字', '不要公開'] }
+    ]],
+    ['你的經驗', [
+      { q: '做了幾年？怎麼入行的？', hint: '有跟師傅的話，也寫一下。', f: [['', '', 1]] },
+      { q: '最想多接哪一種圖？哪一種不接？', f: [['想多接', ''], ['不接', '']] },
+      { q: '客人最常問你的 3 個問題是什麼？', f: [['1', ''], ['2', ''], ['3', '']] },
+      { q: '客人最常後悔什麼？或是最常來找你補救什麼？', f: [['', '', 1]] }
+    ]],
+    ['作品照片', [
+      { must: 1, q: '有沒有癒合後的照片？', hint: '紋完半年或一年以上拍的。', one: ['有', '沒有'], f: [['有的話，大概幾張', '例：10 張']] },
+      { q: '這些照片可以放上網站嗎？', one: ['可以，客人也同意', '我可以，但還沒問客人', '不可以'] }
+    ]],
+    ['幫忙看指南內容', [
+      { must: 1, q: '細線幾年後會不會暈開？你會怎麼跟客人講？', f: [['', '照你平時講的寫就好', 1]] },
+      { q: '你教客人怎麼護理？', f: [['保護膜貼幾天', ''], ['幾天不能游泳', ''], ['還有什麼要注意', '', 1]] },
+      { q: '哪些部位你會勸客人不要紋？', f: [['', '例：手指，因為容易掉', 1]] },
+      { q: '神像、經文、Iban 圖案，有什麼忌諱要提醒客人？', hint: '不熟的可以寫「不熟」。', f: [['神像、經文', '', 1], ['Iban 圖案', '', 1]] }
+    ]],
+    ['新人師傅', [
+      { must: 1, q: '新人要有幾件癒合作品，才可以上網站？', hint: '我們先寫 3 件，你覺得呢？', one: ['3 件可以', '要 5 件', '要 10 件'], f: [['其他想法', '']] },
+      { q: '新人一定要有師傅帶嗎？在家紋的收不收？', f: [['要不要有師傅帶', ''], ['在家紋的收不收', '']] },
+      { must: 1, q: '有沒有認識手藝好、但沒名氣的新人？', hint: '寫之前先問過對方。', one: ['有', '暫時沒有'], f: [['名字和 Insta', '', 1]] },
+      { q: '願不願意幫忙看新人的作品，決定收不收？', one: ['願意', '偶爾可以', '不方便'] },
+      { q: '有沒有認識的師傅，願意講真實價錢？', hint: '可以不寫名字。', one: ['有', '沒有'], f: [['怎麼聯絡，或他們的價錢', '', 1]] }
+    ]]
+  ];
+  var QS = [];
+  GROUPS.forEach(function (g) { g[1].forEach(function (q) { q.g = g[0]; q.n = QS.length + 1; QS.push(q); }); });
+
+  var KEY = 'nick-form-1', A = {}, at = -1, fromSum = false;
+  try { A = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, props, text) {
+    var n = document.createElement(tag);
+    for (var k in props || {}) n.setAttribute(k, props[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function ans(q) { return A[q.n] || (A[q.n] = { c: [], t: [] }); }
+  function text(q) {
+    var a = A[q.n]; if (!a) return '';
+    var out = a.c.length ? [a.c.join('、')] : [];
+    (q.f || []).forEach(function (f, i) { var v = (a.t[i] || '').trim(); if (v) out.push(f[0] ? f[0] + '：' + v : v); });
+    return out.join('\n');
+  }
+  function done(q) { var a = A[q.n]; return !!text(q) && !(q.ask && a.c[0] === q.ask && !(a.t[0] || '').trim()); }  /* ask: this choice also needs the first field */
+  function left() { return QS.filter(function (q) { return q.must && !done(q); }); }
+  function message() {
+    var out = ['給 Nick 的 25 題', '答了 ' + QS.filter(text).length + ' 題'];
+    GROUPS.forEach(function (g) {
+      var rows = g[1].filter(text);
+      if (rows.length) out.push('\n*' + g[0] + '*');
+      rows.forEach(function (q) { out.push(q.n + '. ' + q.q + '\n→ ' + text(q)); });
+    });
+    return out.join('\n');
+  }
+
+  function show(i, sum) {
+    at = i;
+    var main = $('main'), asking = i >= 0 && i < QS.length;
+    main.innerHTML = '';
+    $('head').hidden = $('foot').hidden = !asking;
+    if (asking) question(main, QS[i]); else if (i < 0) intro(main); else summary(main);
+    scrollTo(0, 0);
+    var h = main.querySelector('h1'); h.tabIndex = -1; if (sum !== 'first') h.focus({ preventScroll: true });
+  }
+  function intro(main) {
+    var d = el('div', { 'class': 'intro' }), started = QS.some(text);
+    d.append(el('h1', {}, '給 Nick 的 25 題'),
+      el('p', {}, '你的答案會用在兩個地方：讓客人在 Google 找到你，和馬來西亞紋身指南的內容。'),
+      el('p', {}, '必答的有 10 題，其他可以跳過。想到什麼寫什麼，中文英文都可以。'),
+      el('p', {}, '答案會自動存在這支手機，中途關掉再打開，可以接著填。填完由你自己用 WhatsApp 傳出去，網站不會收到。'));
+    var s = el('div', { 'class': 'send' }), b = el('button', { type: 'button', 'class': 'btn solid' }, started ? '接著填' : '開始');
+    b.onclick = function () { var k = QS.findIndex(function (q) { return !text(q); }); show(started ? (k < 0 ? QS.length : k) : 0); };
+    s.append(b);
+    if (started) { var v = el('button', { type: 'button', 'class': 'btn' }, '看全部答案'); v.onclick = function () { show(QS.length); }; s.append(v); }
+    d.append(s); main.append(d);
+  }
+  function question(main, q) {
+    var a = ans(q), box = el('div', { 'class': 'body' });
+    $('where').textContent = q.g + '　' + q.n + ' / ' + QS.length;
+    $('fill').style.width = (q.n / QS.length * 100) + '%';
+    $('back').textContent = q.n === 1 ? '回開頭' : '上一題';
+    main.append(el('span', { 'class': 'must' + (q.must ? '' : ' opt') }, q.must ? '必答' : '可以跳過'), el('h1', { id: 'qh' }, q.q));
+    if (q.hint) main.append(el('p', { 'class': 'hint' }, q.hint));
+    var list = q.one || q.many;
+    if (list) {
+      var grp = el('div', { role: q.one ? 'radiogroup' : 'group', 'aria-labelledby': 'qh', 'class': 'body', style: 'margin:0' });
+      list.forEach(function (c) {
+        var b = el('button', { type: 'button', role: q.one ? 'radio' : 'checkbox', 'class': 'pick' + (q.many ? ' many' : ''), 'aria-checked': a.c.indexOf(c) >= 0 }, c);
+        b.onclick = function () {
+          var on = a.c.indexOf(c) >= 0;
+          a.c = q.one ? (on ? [] : [c]) : (on ? a.c.filter(function (x) { return x !== c; }) : list.filter(function (x) { return x === c || a.c.indexOf(x) >= 0; }));
+          grp.querySelectorAll('.pick').forEach(function (p) { p.setAttribute('aria-checked', a.c.indexOf(p.textContent) >= 0); });
+          save(); label();
+        };
+        grp.append(b);
+      });
+      box.append(grp);
+    }
+    (q.f || []).forEach(function (f, i) {
+      var inp = el(f[2] ? 'textarea' : 'input', { placeholder: f[1] || '' });
+      if (!f[2]) inp.type = f[3] || 'text';
+      inp.value = a.t[i] || '';
+      inp.oninput = function () { a.t[i] = inp.value; save(); label(); };
+      if (f[0]) { var l = el('label', {}, f[0]); l.append(inp); box.append(l); } else { inp.setAttribute('aria-labelledby', 'qh'); box.append(inp); }
+    });
+    main.append(box); label();
+  }
+  function label() {
+    var q = QS[at];
+    $('next').textContent = fromSum ? '回到答案' : at === QS.length - 1 ? '看全部答案' : text(q) ? '下一題' : q.must ? '先跳過，等下再答' : '跳過';
+  }
+  function summary(main) {
+    var miss = left(), n = QS.filter(text).length, send = el('div', { 'class': 'send' });
+    main.append(el('h1', {}, miss.length ? '還差 ' + miss.length + ' 題必答' : '都好了，可以傳了'),
+      el('p', { 'class': 'hint' }, '答了 ' + n + ' 題。點任何一題可以修改。'));
+    if (miss.length) { var g = el('button', { type: 'button', 'class': 'btn solid' }, '去答第 ' + miss[0].n + ' 題'); g.onclick = function () { fromSum = true; show(miss[0].n - 1); }; send.append(g); }
+    if (n) {
+      var w = el('a', { 'class': 'btn' + (miss.length ? '' : ' solid'), target: '_blank', rel: 'noopener', href: 'https://wa.me/?text=' + encodeURIComponent(message()) }, miss.length ? '先傳現有的答案' : '用 WhatsApp 傳出去');
+      var c = el('button', { type: 'button', 'class': 'btn' }, '複製全部答案'), say = el('p', { 'class': 'hint', role: 'status' }, '按 WhatsApp 之後，選傳這份問卷給你的人。如果打開後文字不完整，改用「複製全部答案」再貼上。');
+      c.onclick = function () {
+        var t = message();
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { say.textContent = '已複製，到 WhatsApp 貼上就可以。'; }, function () {
+          var x = el('textarea', { readonly: '', 'aria-label': '全部答案' }); x.value = t; say.textContent = '請長按下面的文字，全選再複製。'; say.after(x); x.select();
+        });
+      };
+      send.append(w, c, say);
+    }
+    main.append(send);
+    var sum = el('div', { 'class': 'sum' });
+    GROUPS.forEach(function (gp) {
+      sum.append(el('h2', {}, gp[0]));
+      gp[1].forEach(function (q) {
+        var r = el('button', { type: 'button', 'class': 'row' }), t = text(q), need = q.must && !done(q);
+        r.append(el('span', {}, q.n + '. ' + q.q), el('b', { 'class': need ? 'need' : t ? '' : 'none' }, need ? (t ? t + '\n' : '') + '必答，還沒答完' : t || '跳過了'));
+        r.onclick = function () { fromSum = true; show(q.n - 1); };
+        sum.append(r);
+      });
+    });
+    main.append(sum);
+    if (n) {
+      var x = el('button', { type: 'button', 'class': 'plain' }, '清掉這支手機上的答案'), sure = false;
+      x.onclick = function () { if (!sure) { sure = true; x.textContent = '確定清掉？再按一次'; return; } A = {}; save(); show(-1); };
+      main.append(x);
+    }
+  }
+  $('back').onclick = function () { fromSum = false; show(at - 1); };
+  $('next').onclick = function () { if (fromSum) { fromSum = false; show(QS.length); } else show(at + 1); };
+  $('toSum').onclick = function () { fromSum = false; show(QS.length); };
+  show(-1, 'first');
+})();
+</script>
+</body>
+</html>
