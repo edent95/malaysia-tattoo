@@ -1,3 +1,4 @@
+import { iconFor } from './icons.mjs';
 // Shared page shell and small builders. Both languages are always written together.
 export const T = (zh, en) => `<span lang="zh-Hans">${zh}</span><span lang="en">${en}</span>`;
 export const P = (zh, en, cls = '') => `<p${cls ? ` class="${cls}"` : ''} lang="zh-Hans">${zh}</p>\n<p${cls ? ` class="${cls}"` : ''} lang="en">${en}</p>`;
@@ -30,7 +31,7 @@ export const checks = (rows) => `<ol class="standards reveal">${rows.map((r, i) 
         <li><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path pathLength="1" class="draw" style="--i:${i}" d="M7.5 13.5 L11.5 17.5 L19 9"/></svg><p><b>${T(r[0], r[1])}</b>${T(r[2], r[3])}</p></li>`).join('')}
       </ol>`;
 export const cards = (rows) => `<ul class="cards${rows.length === 4 ? ' is-4' : ''}">${rows.map((r, i) => `
-        <li class="reveal"><span class="mono muted">${String(i + 1).padStart(2, '0')}</span><h3>${T(r[0], r[1])}</h3><p>${T(r[2], r[3])}</p></li>`).join('')}
+        <li class="reveal">${iconFor(r[0]) || `<span class="mono muted">${String(i + 1).padStart(2, '0')}</span>`}<h3>${T(r[0], r[1])}</h3><p>${T(r[2], r[3])}</p></li>`).join('')}
       </ul>`;
 export const warns = (rows) => `<ul class="warns">${rows.map((r) => `<li><span>${T(r[0], r[1])}</span></li>`).join('')}</ul>`;
 export const panel = (zh, en, mark, rows) => `<div class="panel"><h3><span>${T(zh, en)}</span>${mark}</h3><ul>${rows.map((r) => `
@@ -39,7 +40,7 @@ export const faq = (rows) => `<div class="faq">${rows.map((r) => `
         <details><summary>${T(r[0], r[1])}</summary>${P(r[2], r[3])}</details>`).join('')}</div>`;
 // stations: [whenZh, whenEn, titleZh, titleEn, textZh, textEn]
 export const line = (rows, aria) => `<figure aria-label="${aria}"><ol class="care reveal" style="--n:${rows.length}">${rows.map((r, i) => `
-        <li style="--i:${i}"><p class="when mono">${T(r[0], r[1])}</p><h3>${T(r[2], r[3])}</h3><p class="care-text">${T(r[4], r[5])}</p></li>`).join('')}</ol></figure>`;
+        <li style="--i:${i}"><p class="when mono">${T(r[0], r[1])}</p>${iconFor(r[2])}<h3>${T(r[2], r[3])}</h3><p class="care-text">${T(r[4], r[5])}</p></li>`).join('')}</ol></figure>`;
 // bars: [zh, en, lo, hi, reported]
 export const bars = (rows, max, cap) => {
   const rm = (n) => n.toLocaleString('en-US');

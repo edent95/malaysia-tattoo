@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { T, P, nav, sec, sub, note, dots, checks, cards, warns, panel, faq, line, bars, btn, next, page, film } from './lib.mjs';
+import { icon } from './icons.mjs';
 import { STYLES } from './styles.mjs';
 import { emit, finish } from './emit.mjs';
 
@@ -315,6 +316,6 @@ Booking: link in bio</pre><button type="button" class="chip" data-copy-btn>${T('
 /* ---------- the two hand-written pages: sync the nav, then split like the rest ---------- */
 for (const [path, root] of [['', './'], ['styles/fine-line', '../../']]) {
   const src = readFileSync(join(ROOT, 'src', path, 'index.html'), 'utf8');
-  out(path, src.replace(/(<nav aria-label="Sections">)[\s\S]*?(<\/nav>)/, (_, a, b) => `${a}\n        ${nav(root)}\n      ${b}`));
+  out(path, src.replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n)).replace(/(<nav aria-label="Sections">)[\s\S]*?(<\/nav>)/, (_, a, b) => `${a}\n        ${nav(root)}\n      ${b}`));
 }
 finish();

@@ -134,9 +134,9 @@
         <p class="cta"><a class="btn solid" href="new-artists/"><span lang="zh-Hans">我是新人师傅</span><span lang="en">I am a new artist</span></a><a class="btn" href="artists/sample/"><span lang="zh-Hans">看示例档案</span><span lang="en">Sample profile</span></a></p>
       </div>
       <ul>
-        <li><b><span lang="zh-Hans">一人一页</span><span lang="en">A page of your own</span></b><span lang="zh-Hans">作品、价钱、愈合照都在一个网址</span><span lang="en">Work, prices and healed photos at one link</span></li>
-        <li><b><span lang="zh-Hans">新人位轮流上首页</span><span lang="en">Newcomers take turns on the home page</span></b><span lang="zh-Hans">每位时间一样长，不能花钱买</span><span lang="en">Equal time each, never for sale</span></li>
-        <li><b><span lang="zh-Hans">件数放宽，安全不放宽</span><span lang="en">Fewer pieces, same safety</span></b><span lang="zh-Hans">3 件愈合作品就能申请，卫生照样现场查</span><span lang="en">Three healed pieces to apply; hygiene still checked on site</span></li>
+        <li class="reveal has-ic">{{icon:page}}<b><span lang="zh-Hans">一人一页</span><span lang="en">A page of your own</span></b><span lang="zh-Hans">作品、价钱、愈合照都在一个网址</span><span lang="en">Work, prices and healed photos at one link</span></li>
+        <li class="reveal has-ic">{{icon:turn}}<b><span lang="zh-Hans">新人位轮流上首页</span><span lang="en">Newcomers take turns on the home page</span></b><span lang="zh-Hans">每位时间一样长，不能花钱买</span><span lang="en">Equal time each, never for sale</span></li>
+        <li class="reveal has-ic">{{icon:healed}}<b><span lang="zh-Hans">件数放宽，安全不放宽</span><span lang="en">Fewer pieces, same safety</span></b><span lang="zh-Hans">3 件愈合作品就能申请，卫生照样现场查</span><span lang="en">Three healed pieces to apply; hygiene still checked on site</span></li>
       </ul>
     </section>
 
@@ -268,17 +268,17 @@
       </div>
 
       <div class="price-grid">
-        <ol class="layers">
+        <ol class="layers reveal">
           <li><div>
-            <h3><span lang="zh-Hans">每位师傅公开三个数</span><span lang="en">Three numbers per artist</span></h3>
+            {{icon:coin}}<h3><span lang="zh-Hans">每位师傅公开三个数</span><span lang="en">Three numbers per artist</span></h3>
             <p><span lang="zh-Hans">最低消费、时薪或每次收费、订金规则。</span><span lang="en">Minimum charge, hourly or per-session rate, and the deposit rule.</span></p>
           </div></li>
           <li><div>
-            <h3><span lang="zh-Hans">作品带价钱</span><span lang="en">Portfolio pieces carry a price</span></h3>
+            {{icon:tag}}<h3><span lang="zh-Hans">作品带价钱</span><span lang="en">Portfolio pieces carry a price</span></h3>
             <p><span lang="zh-Hans">每件作品标尺寸、部位、风格、花了几小时、收了多少。比任何价目表都直观。</span><span lang="en">Each piece shows size, placement, style, hours and what was charged. Clearer than any price list.</span></p>
           </div></li>
           <li><div>
-            <h3><span lang="zh-Hans">全马参考范围</span><span lang="en">A reference range for the country</span></h3>
+            {{icon:map}}<h3><span lang="zh-Hans">全马参考范围</span><span lang="en">A reference range for the country</span></h3>
             <p><span lang="zh-Hans">由第二层的真实数据算出来，按尺寸、风格、城市显示。样本少就标明少。</span><span lang="en">Worked out from layer two, shown by size, style and city. A thin sample is marked as thin.</span></p>
           </div></li>
         </ol>
@@ -334,7 +334,7 @@
         <ol class="care reveal">
           <li style="--i:0">
             <p class="when mono"><span lang="zh-Hans">当天</span><span lang="en">Day 0</span></p>
-            <h3><span lang="zh-Hans">先盖着</span><span lang="en">Leave it covered</span></h3>
+            {{icon:cover}}<h3><span lang="zh-Hans">先盖着</span><span lang="en">Leave it covered</span></h3>
             <dl>
               <div><dt><span lang="zh-Hans">要做</span><span lang="en">Do</span></dt><dd><span lang="zh-Hans">保护膜照师傅交代的时间留着。</span><span lang="en">Keep the film on for as long as the artist said.</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span><span lang="en">Avoid</span></dt><dd><span lang="zh-Hans">用手摸、掀开来看。</span><span lang="en">Touching it, or lifting the film to look.</span></dd></div>
@@ -342,7 +342,7 @@
           </li>
           <li style="--i:1">
             <p class="when mono"><span lang="zh-Hans">第 1–3 天</span><span lang="en">Days 1–3</span></p>
-            <h3><span lang="zh-Hans">轻洗，薄涂</span><span lang="en">Wash and keep it light</span></h3>
+            {{icon:wash}}<h3><span lang="zh-Hans">轻洗，薄涂</span><span lang="en">Wash and keep it light</span></h3>
             <dl>
               <div><dt><span lang="zh-Hans">要做</span><span lang="en">Do</span></dt><dd><span lang="zh-Hans">温水加无香料的皂轻洗，拍干，薄涂师傅建议的护理膏。</span><span lang="en">Lukewarm water and unscented soap, pat dry, a thin layer of what the artist recommended.</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span><span lang="en">Avoid</span></dt><dd><span lang="zh-Hans">涂太厚、会掉毛的毛巾、紧身衣物。</span><span lang="en">Thick layers, towels that shed, tight clothing.</span></dd></div>
@@ -350,7 +350,7 @@
           </li>
           <li style="--i:2">
             <p class="when mono"><span lang="zh-Hans">第 4–14 天</span><span lang="en">Days 4–14</span></p>
-            <h3><span lang="zh-Hans">脱皮、发痒</span><span lang="en">It peels and itches</span></h3>
+            {{icon:peel}}<h3><span lang="zh-Hans">脱皮、发痒</span><span lang="en">It peels and itches</span></h3>
             <dl>
               <div><dt><span lang="zh-Hans">要做</span><span lang="en">Do</span></dt><dd><span lang="zh-Hans">薄薄保湿，让皮自己掉。</span><span lang="en">Moisturise lightly. Let the flakes fall on their own.</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span><span lang="en">Avoid</span></dt><dd><span lang="zh-Hans">抓、撕皮、游泳、泡水、晒太阳。</span><span lang="en">Scratching, picking, swimming, soaking, sun.</span></dd></div>
@@ -358,7 +358,7 @@
           </li>
           <li style="--i:3">
             <p class="when mono"><span lang="zh-Hans">第 3–4 周</span><span lang="en">Weeks 3–4</span></p>
-            <h3><span lang="zh-Hans">表面愈合</span><span lang="en">Healed on the surface</span></h3>
+            {{icon:healed}}<h3><span lang="zh-Hans">表面愈合</span><span lang="en">Healed on the surface</span></h3>
             <dl>
               <div><dt><span lang="zh-Hans">要做</span><span lang="en">Do</span></dt><dd><span lang="zh-Hans">继续保湿，愈合后出门防晒，拍一张愈合照。</span><span lang="en">Keep moisturising, sunscreen once healed, and take the healed photo.</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span><span lang="en">Avoid</span></dt><dd><span lang="zh-Hans">第 4 周之前就下定论。</span><span lang="en">Judging the result before week four.</span></dd></div>
