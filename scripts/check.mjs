@@ -34,5 +34,16 @@ for (const f of [...pages, 'index.html', '404.html']) {
   }
 }
 if (read('CNAME').trim() !== 'malaysia.nick.tattoo') bad.push('CNAME changed');
+// files that must stay: deleting them loses the search-engine verification without any error
+const root = readdirSync(ROOT);
+if (!root.some((f) => /^google[0-9a-f]+\.html$/.test(f))) bad.push('Google verification file is missing');
+if (!root.some((f) => /^[0-9a-f]{32}\.txt$/.test(f))) bad.push('IndexNow key file is missing');
+for (const f of ['index.html', 'zh/index.html', 'en/index.html']) if (!read(f).includes('msvalidate.01')) bad.push(`${f}: Bing verification tag is missing`);
+// everything else in the root is a working file and must not be published
+const PUBLIC = /^(zh|en|assets|nick-form|index\.html|404\.html|sitemap\.xml|robots\.txt|CNAME|favicon\.svg|google[0-9a-f]+\.html|[0-9a-f]{32}\.txt)$/;
+const hidden = new Set([...read('_config.yml').matchAll(/^\s+- (\S+)\s*$/gm)].map((m) => m[1]));
+for (const f of root) if (!f.startsWith('.') && f !== '_config.yml' && f !== 'node_modules' && !PUBLIC.test(f) && !hidden.has(f)) bad.push(`${f} would be published: add it to exclude in _config.yml`);
+if (!read('zh/artists/sample/index.html').includes('content="noindex"')) bad.push('the invented sample profile must stay noindex');
+
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 console.log(`ok: ${pages.length} pages, ${links} links`);
