@@ -93,6 +93,7 @@ ${body}
       <div>
         <h3>${T('关于这一页', 'About this page')}</h3>
         ${P('写的是一般倾向和一般做法，不是量出来的数，也不是医疗建议。图是示意画，不是真实作品。发现写错了，欢迎指正。', 'This page describes general tendencies and common practice. It is not measurement and not medical advice. The drawings are illustrations, not real tattoos. Corrections are welcome.')}
+        ${P('本站用 Google Analytics 统计浏览次数和联系按钮的点击，不收集姓名或电话。', 'This site uses Google Analytics to count visits and taps on contact buttons. It does not collect names or phone numbers.')}
         <p class="mono"><a href="https://nick.tattoo">nick.tattoo</a></p>
       </div>
       <div>
