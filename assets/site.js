@@ -1,0 +1,132 @@
+/* Malaysia Tattoo Guide — shared behaviour: language toggle, scroll reveals, count-up, style specimens.
+   No dependencies. Everything animates once when it scrolls into view; reduced motion shows the end state (CSS). */
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  /* ---- language ---- */
+  var KEY = 'mtg-lang';
+  function setLang(lang, save) {
+    root.dataset.lang = lang;
+    root.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+    var title = document.querySelector('meta[name="title-' + lang + '"]');
+    if (title) document.title = title.content;
+    if (save) try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var fromUrl = new URLSearchParams(location.search).get('lang');
+  setLang(fromUrl === 'en' || fromUrl === 'zh' ? fromUrl : saved || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en'), false);
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-set]');
+    if (button) setLang(button.dataset.set, true);
+  });
+
+  /* ---- style specimens, viewBox 144 × 89 ---- */
+  function polar(r, deg) {
+    var a = (deg * Math.PI) / 180;
+    return [Math.round(r * Math.cos(a) * 100) / 100, Math.round(r * Math.sin(a) * 100) / 100];
+  }
+  function flower(w) {
+    var s = '<g class="ln" style="stroke-width:' + w + '">' +
+      '<path pathLength="1" class="draw" d="M0 0 L0 -32"/>' +
+      '<path pathLength="1" class="draw" style="--i:2" d="M0 -10 A14 14 0 0 1 -16 -22 A14 14 0 0 1 0 -10 Z"/>' +
+      '<path pathLength="1" class="draw" style="--i:3" d="M0 -18 A14 14 0 0 0 16 -30 A14 14 0 0 0 0 -18 Z"/>';
+    [0, 60, 120, 180, 240, 300].forEach(function (deg, i) {
+      var p = polar(8, deg);
+      s += '<circle pathLength="1" class="draw" style="--i:' + (5 + i) + '" cx="' + p[0] + '" cy="' + (p[1] - 46) + '" r="7"/>';
+    });
+    return s + '<circle pathLength="1" class="draw" style="--i:11" cx="0" cy="-46" r="3"/></g>';
+  }
+  var INK = {
+    fine: function () { return '<g transform="translate(72 80)">' + flower(0.9) + '</g>'; },
+    black: function () {
+      var s = '<g transform="translate(72 44.5)">';
+      for (var i = 0; i < 16; i++) { var p = polar(34, i * 22.5); s += '<circle class="fill pop" style="--i:' + (i * 0.3 + 5) + '" cx="' + p[0] + '" cy="' + p[1] + '" r="1.3"/>'; }
+      s += '<circle pathLength="1" r="28" class="ln draw" style="stroke-width:1.5"/>';
+      for (var k = 0; k < 8; k++) {
+        var d = k * 45 - 90;
+        var pts = [polar(9, d), polar(15, d - 14), polar(26, d), polar(15, d + 14)].map(function (q) { return q.join(','); }).join(' ');
+        s += '<polygon class="fill pop" style="--i:' + (k * 0.5 + 1) + ';fill-opacity:' + (k % 2 ? 0.42 : 1) + '" points="' + pts + '"/>';
+      }
+      return s + '<circle r="6" class="fill pop"/></g>';
+    },
+    oriental: function (clip) {
+      var rows = [[63, [0, 26, 52, 78, 104, 130, 156]], [76, [13, 39, 65, 91, 117, 143]], [89, [0, 26, 52, 78, 104, 130, 156]]];
+      var s = '<g clip-path="url(#' + clip + ')"><circle cx="103" cy="30" r="13" class="red pop" style="--i:4"/>';
+      rows.forEach(function (row, r) {
+        row[1].forEach(function (x) {
+          s += '<g transform="translate(' + x + ' ' + row[0] + ')"><circle r="13" class="skin"/>';
+          [13, 8.5, 4].forEach(function (rad) { s += '<path pathLength="1" class="ln draw" style="stroke-width:1.8;--i:' + r * 2 + '" d="M' + -rad + ' 0 A' + rad + ' ' + rad + ' 0 0 1 ' + rad + ' 0"/>'; });
+          s += '</g>';
+        });
+      });
+      return s + '</g>';
+    },
+    western: function () {
+      return '<g transform="translate(72 40)">' +
+        '<path class="fill bold pop" d="M-19 8 A16 16 0 0 1 -38 -6 A16 16 0 0 1 -19 8 Z"/>' +
+        '<path class="fill bold pop" d="M19 8 A16 16 0 0 0 38 -6 A16 16 0 0 0 19 8 Z"/>' +
+        '<path class="red bold pop" style="--i:2" d="M0 24 L-18.6 2.5 A11 11 0 1 1 0 -9.5 A11 11 0 1 1 18.6 2.5 Z"/>' +
+        '<g transform="rotate(-7)"><g class="pop" style="--i:4">' +
+        '<polygon class="cream bold" points="-34,3 -26,9 -34,15 -22,15 -22,3"/><polygon class="cream bold" points="34,3 26,9 34,15 22,15 22,3"/>' +
+        '<rect class="cream bold" x="-26" y="1" width="52" height="12" rx="2"/></g></g></g>';
+    },
+    colour: function () {
+      var hues = ['#b5382c', '#d99a2b', '#3d7d8a', '#7b5a99', '#4f8a5b'];
+      var s = '<g transform="translate(72 40)"><path class="pop" style="fill:none;stroke:#4f8a5b;stroke-width:3;stroke-linecap:round;opacity:.7" d="M-3 24 L-8 44"/>';
+      hues.forEach(function (hue, i) { var p = polar(11, i * 72 - 90); s += '<circle class="wash pop" style="--i:' + i + ';fill:' + hue + '" cx="' + p[0] + '" cy="' + p[1] + '" r="12"/>'; });
+      s += '<circle r="4" class="pop" style="--i:6;fill:#8a5a1c"/>';
+      [[-34, -18, 2.4, 0], [-42, -6, 1.4, 2], [33, -22, 2, 3], [41, -12, 1.2, 1], [30, 22, 1.8, 0], [-28, 20, 1.3, 4]].forEach(function (d, i) {
+        s += '<circle class="wash pop" style="--i:' + (6 + i * 0.5) + ';fill:' + hues[d[3]] + '" cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '"/>';
+      });
+      return s + '</g>';
+    },
+    hand: function () {
+      var dots = [], i, j, x;
+      for (i = -3; i <= 3; i++) for (j = -3; j <= 3; j++) if (Math.abs(i) + Math.abs(j) <= 3) dots.push([i * 7, j * 7]);
+      for (x = 32; x <= 58; x += 6.5) dots.push([x, 0], [-x, 0]);
+      return '<g transform="translate(72 44.5)">' + dots.map(function (d, n) {
+        return '<circle class="fill pop" style="--i:' + n * 0.25 + '" cx="' + d[0] + '" cy="' + d[1] + '" r="1.7"/>';
+      }).join('') + '</g>';
+    }
+  };
+  document.querySelectorAll('[data-specimen]').forEach(function (el, n) {
+    var kind = el.dataset.specimen, clip = 'spec-clip-' + n;
+    el.innerHTML = '<svg viewBox="0 0 144 89" class="spec" aria-hidden="true"><defs><clipPath id="' + clip + '"><rect width="144" height="89"/></clipPath></defs>' +
+      '<rect width="144" height="89" class="skin"/><g class="aging">' + INK[kind](clip) + '</g></svg>';
+  });
+
+  /* ---- fresh / years later ---- */
+  document.querySelectorAll('[data-age]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var group = button.closest('[data-age-group]');
+      var aged = button.dataset.age === 'aged';
+      group.classList.toggle('aged', aged);
+      group.querySelectorAll('[data-age]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+    });
+  });
+
+  /* ---- reveal once in view; count-up ---- */
+  function countUp(el) {
+    var end = Number(el.dataset.count), start = performance.now();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = end; return; }
+    (function frame(now) {
+      var t = Math.min(1, (now - start) / 1100);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(frame);
+    })(start);
+  }
+  var seen = function (el) {
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(countUp);
+  };
+  var targets = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { targets.forEach(seen); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { seen(entry.target); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(function (el) { io.observe(el); });
+})();
