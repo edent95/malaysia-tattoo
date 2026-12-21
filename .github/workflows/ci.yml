@@ -15,4 +15,4 @@ jobs:
           node scripts/build.mjs
           git add -A
           git diff --cached --exit-code --stat
-      - run: node scripts/check.mjs
+      - run: npm run check
