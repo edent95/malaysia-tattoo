@@ -233,6 +233,31 @@
     c.globalAlpha = es(t, 6.4, 7) * out; type(c, L('从上面看', 'From above'), 16, 60, zh ? 22 : 20, { f: C.muted }); c.globalAlpha = 1;
   }];
 
+  /* a drawing travels from paper to skin: drawn, printed, tattooed, wiped */
+  S.stencil = [640, 360, 16, 14.6, function (c, t) {
+    var VIO = '#6d56a8', out = 1 - es(t, 15.2, 16), fly = es(t, 3.2, 4.8), lift = es(t, 5.6, 7), k = seg(t, 7.4, 12), wipe = es(t, 12.7, 14), i;
+    c.fillStyle = C.card; c.fillRect(0, 0, 640, 360);
+    c.save(); c.translate(430, 150); c.rotate(-0.12); c.fillStyle = C.skin; rr(c, -130, -260, 260, 560, 120); c.fill(); c.restore();
+    var X = 430, Y = 262, put = function (col, kk, w, a) { c.save(); c.globalAlpha = a; c.translate(X, Y); c.scale(3.6, 3.6); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = col; c.lineWidth = w; var p = trace(c, FLOWER, kk); c.restore(); return p; };
+    c.save(); /* the print goes wherever the cloth has passed */
+    var cloth = 300 + 290 * wipe; if (wipe > 0) { c.beginPath(); c.rect(cloth, 0, 640, 360); c.clip(); }
+    if (lift > 0) put(VIO, 1, 0.9, 0.8 * lift * out); c.restore();
+    glow(c, X, 160, 120, 0.24 * es(t, 8, 11.5) * (1 - es(t, 13, 15)));
+    var tip = k > 0 ? put(TAT, k, 0.95, out) : [0, 0];
+    if (lift < 1) { /* the sheet */
+      var px = mix(150, X, fly), py = 160 - 60 * Math.sin(fly * Math.PI), turn = Math.cos(fly * Math.PI);
+      c.save(); c.globalAlpha = (1 - lift) * out; c.translate(px + 120 * lift, py - 60 * lift); c.rotate(0.5 * lift - 0.03); c.scale(Math.abs(turn) < 0.05 ? 0.05 : turn, 1);
+      c.fillStyle = '#fffdf6'; c.strokeStyle = '#1b1815'; c.lineWidth = 2; c.fillRect(-95, -130, 190, 260); c.strokeRect(-95, -130, 190, 260);
+      c.translate(0, 102); c.scale(3.6, 3.6); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = VIO; c.lineWidth = 0.9; c.globalAlpha *= fly > 0.5 ? 0.35 : 1; var pen = trace(c, FLOWER, seg(t, 0.4, 2.9)); c.restore();
+      if (t < 3) { c.save(); c.translate(150 + pen[0] * 3.6, 262 + pen[1] * 3.6); c.rotate(0.6); c.fillStyle = '#d99a2b'; c.strokeStyle = '#1b1815'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(-7, -18); c.lineTo(-7, -90); c.lineTo(7, -90); c.lineTo(7, -18); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+    }
+    var away = 1 - es(t, 6.9, 7.4) + es(t, 12, 12.7); if (away < 1) machine(c, X + 3.6 * tip[0] + 200 * away, Y + 3.6 * tip[1] - 170 * away, 0.95, t, 0.6);
+    if (wipe > 0 && wipe < 1) { c.save(); c.translate(cloth, 165 + 26 * Math.sin(t * 9)); c.rotate(0.1 * Math.sin(t * 9)); c.fillStyle = '#fffdf6'; c.strokeStyle = '#b9ae9c'; c.lineWidth = 2; rr(c, -44, -58, 88, 116, 16); c.fill(); c.stroke(); c.fillStyle = 'rgba(109,86,168,.35)'; dot(c, 14, 8, 18 * wipe); c.restore(); }
+    c.globalAlpha = out; var step = t < 3.2 ? 0 : t < 7.2 ? 1 : t < 12.7 ? 2 : 3, W = [L('画稿', 'Draw'), L('转印', 'Print'), L('走线', 'Line'), L('擦干净', 'Wipe')];
+    c.globalAlpha = out * es(t, 0, 0.5); type(c, W[step], step ? 40 : 250, step ? 170 : 60, step ? 44 : 26, { f: C.ink });
+    W.forEach(function (w, n) { c.globalAlpha = out; c.fillStyle = n <= step ? C.red : C.paper2; rr(c, 40 + n * 44, 322, 36, 8, 4); c.fill(); }); c.globalAlpha = 1;
+  }];
+
   /* 28 days: covered, washed, peeling, settled */
   S.heal = [640, 360, 17, 15, function (c, t) {
     var day = 28 * seg(t, 1, 14.5), out = 1 - es(t, 16.3, 17), i;
@@ -352,8 +377,9 @@
 
   /* ink drifting in water behind the newcomer band */
   function ink(box) {
+    var mast = box.dataset.ink === 'mast';
     var cv = document.createElement('canvas'), g = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g) return;
-    cv.className = 'ink-bg'; cv.setAttribute('aria-hidden', 'true'); box.prepend(cv);
+    cv.className = mast ? 'ink-mast' : 'ink-bg'; cv.setAttribute('aria-hidden', 'true'); box.prepend(cv);
     var fs = 'precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 k;' +
       'float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}' +
       'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
@@ -368,7 +394,7 @@
     var U = function (n) { return g.getUniformLocation(pr, n); }, ur = U('r'), ut = U('t'), um = U('m'), uk = U('k'), mouse = [0.8, 0.5];
     box.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); mouse = [(e.clientX - r.left) / r.height, 1 - (e.clientY - r.top) / r.height]; });
     var f = { t: 20, on: false, size: function () { cv.width = Math.max(1, box.clientWidth / 2 | 0); cv.height = Math.max(1, box.clientHeight / 2 | 0); g.viewport(0, 0, cv.width, cv.height); f.draw(); },
-      draw: function () { g.uniform2f(ur, cv.width, cv.height); g.uniform1f(ut, f.t); g.uniform2f(um, mouse[0], mouse[1]); var d = matchMedia('(prefers-color-scheme:dark)').matches; g.uniform3f(uk, d ? 0.72 : 0.45, d ? 0.6 : 0.2, d ? 0.46 : 0.15); g.drawArrays(g.TRIANGLES, 0, 3); } };
+      draw: function () { g.uniform2f(ur, cv.width, cv.height); g.uniform1f(ut, f.t); g.uniform2f(um, mouse[0], mouse[1]); var d = matchMedia('(prefers-color-scheme:dark)').matches; if (mast) g.uniform3f(uk, d ? 0.88 : 0.95, d ? 0.38 : 0.2, d ? 0.31 : 0.14); else g.uniform3f(uk, d ? 0.72 : 0.45, d ? 0.6 : 0.2, d ? 0.46 : 0.15); g.drawArrays(g.TRIANGLES, 0, 3); } };
     cv.film = f; films.push(f); f.size(); if (seen) seen.observe(cv);
   }
 
@@ -383,6 +409,12 @@
   });
   document.querySelectorAll('[data-pause]').forEach(function (el) { if (!still.matches) pauseButton(el); });
   document.querySelectorAll('[data-ink]').forEach(ink);
+  /* the page as one long line: a needle rides down it as you scroll */
+  if (!still.matches) (function () {
+    var rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true'); rail.innerHTML = '<i></i><svg viewBox="0 0 24 60"><path d="M12 60V42M8 30h8l-2 12h-4zM7 4h10v26H7zM7 11h10M7 18h10"/></svg>'; document.body.appendChild(rail);
+    var ask = false, move = function () { ask = false; var m = html.scrollHeight - innerHeight; rail.style.setProperty('--p', m > 0 ? cl(scrollY / m).toFixed(4) : 0); };
+    addEventListener('scroll', function () { if (!ask) { ask = true; requestAnimationFrame(move); } }, { passive: true }); addEventListener('resize', move); move();
+  })();
   label();
   var redraw = function () { colours(); films.forEach(function (f) { f.size(); }); }, timer;
   addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(redraw, 150); });
