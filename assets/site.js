@@ -107,6 +107,20 @@
     });
   });
 
+  /* ---- copy the message or caption in the language on screen ---- */
+  document.querySelectorAll('[data-copy-btn]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var zh = root.dataset.lang === 'zh', html = button.innerHTML;
+      var pre = button.parentNode.querySelector('pre[lang="' + (zh ? 'zh-Hans' : 'en') + '"]');
+      var done = function (ok) {
+        button.textContent = ok ? (zh ? '已复制' : 'Copied') : (zh ? '请长按文字复制' : 'Select the text to copy');
+        setTimeout(function () { button.innerHTML = html; }, 1800);
+      };
+      if (!navigator.clipboard) return done(false);
+      navigator.clipboard.writeText(pre.textContent).then(function () { done(true); }, function () { done(false); });
+    });
+  });
+
   /* ---- reveal once in view; count-up ---- */
   function countUp(el) {
     var end = Number(el.dataset.count), start = performance.now();
