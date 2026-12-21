@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { T, P, nav, sec, sub, note, dots, checks, cards, warns, panel, faq, line, bars, btn, next, page } from './lib.mjs';
+import { T, P, nav, sec, sub, note, dots, checks, cards, warns, panel, faq, line, bars, btn, next, page, film } from './lib.mjs';
 import { STYLES } from './styles.mjs';
 import { emit, finish } from './emit.mjs';
 
@@ -44,7 +44,7 @@ STYLES.forEach((s, i) => {
           <button type="button" class="chip" data-age="fresh" aria-pressed="true">${T('刚纹好', 'Fresh')}</button>
           <button type="button" class="chip" data-age="aged" aria-pressed="false">${T('几年后', 'Years later')}</button>
         </div>
-        <div data-specimen="${s.kind}"></div>
+        <div data-specimen="${s.kind}" data-live="solo"></div>
         <figcaption>${T('示意画，不是真实作品。', 'An illustration, not a real tattoo.')}</figcaption>
       </figure>
     </section>`
@@ -79,6 +79,7 @@ STYLES.forEach((s, i) => {
       </ul></figure>`;
   const body = hero('价钱', 'Prices', '纹身多少钱？先看懂价钱是怎么来的。', 'What does a tattoo cost? First, how the price is made.',
     '同一张图，换个尺寸、部位、师傅，价钱就不同。这一页帮你估一个范围，也告诉你比价前要先问什么。', 'The same design costs differently by size, placement and artist. This page helps you estimate a range, and tells you what to ask before comparing.')
+    + `<section class="sec film-sec">${film('size', ['同一朵花从 2 厘米放大到手掌大：2 厘米时价钱停在最低消费 RM 200 到 250，5 厘米约 RM 200 到 400，手掌大约 RM 600 到 1,200。', 'One flower grows from 2 cm to palm size. At 2 cm the bill stays at the minimum charge, RM 200 to 250; 5 cm is about RM 200 to 400; palm size about RM 600 to 1,200.'], ['最低消费来自巴生谷公开报道，其他是没有来源的粗估，和下面的表同一组数字。', 'The minimum charge comes from public Klang Valley reports. The rest are rough, unsourced estimates, the same figures as the table below.'])}</section>`
     + sec(1, '目前查到和估的数字', 'What is known so far', null, `<div class="two">${bars([
       ['最低消费', 'Minimum charge', 200, 250, true], ['一小时', 'One hour', 350, 400, true], ['10cm 西式传统', '10 cm, Western traditional', 600, 700, true], ['5cm 以内小图', 'Under 5 cm', 200, 400, false], ['手掌大', 'Palm-sized', 600, 1200, false],
     ], 1200, ['小件，刻度 RM 0 到 1,200。实心是巴生谷公开报道（年份不一，2026-12-21 读取），斜纹是没有来源的粗估。', 'Small pieces, scale RM 0 to 1,200. Solid: public Klang Valley reports (mixed years, read 21 Dec 2026). Hatched: rough estimates with no source.'])}${bars([
@@ -124,6 +125,7 @@ STYLES.forEach((s, i) => {
       ['纹', 'Sit', '当天', 'On the day', '吃饱、睡够，看着针拆封。', 'Eat, sleep well, and watch the needle being unwrapped.'],
       ['护理', 'Heal', '四个星期', 'Four weeks', '照师傅说的做，第 4 周拍愈合照。', 'Follow instructions and take a healed photo in week four.'],
     ], 'Six steps: think, sort, find, ask, sit, heal.'))
+    + `<section class="sec film-sec"><h2>${T('为什么挑师傅比挑图重要：针的深浅', 'Why the artist matters more than the design: needle depth')}</h2>${film('depth', ['皮肤剖面：针太浅，颜色跟着表皮脱落；深度刚好，墨留在真皮；太深，墨散开变晕。', 'A cross-section of skin. Too shallow and the ink sheds with the surface; at the right depth it stays in the dermis; too deep and it spreads.'], ['示意，深浅和时间都不按比例。真实结果还看皮肤、部位和师傅的手。', 'A diagram, not to scale in depth or time. Real results also depend on skin, placement and the artist’s hand.'])}</section>`
     + sec(2, '第一条讯息这样发', 'How to write the first message', ['师傅最怕只收到一句「多少钱」。把这几样一次讲完，回复会快很多，价钱也准很多。', 'Artists dread a message that only says “how much?”. Send these together and you get a faster, more accurate answer.'],
       `<div class="copybox"><pre data-copy lang="zh-Hans">你好，我想约一个纹身。
 图：（附 1 到 3 张参考图）
@@ -164,6 +166,7 @@ Question: are design and touch-up included?</pre><button type="button" class="ch
   const root = '../';
   const body = hero('纹后护理', 'Aftercare', '刚纹完？照今天是第几天来看。', 'Just tattooed? Find your day.',
     '以师傅交代的为准，这里是一般做法。', 'Your artist’s instructions come first. This is the general practice.')
+    + `<section class="sec film-sec">${film('heal', ['二十八天的愈合过程：当天盖着，第 1 到 3 天轻洗薄涂，第 4 到 14 天脱皮发痒，之后表面愈合，颜色由雾变清。', 'Twenty-eight days of healing: covered on the day, washed on days 1 to 3, peeling on days 4 to 14, then healed on the surface as the cloudy look clears.'], ['示意，每个人的快慢不同。第几天做什么以师傅交代的为准。', 'A diagram; everyone heals at a different pace. Your artist’s instructions come first.'])}</section>`
     + sec(1, '四个星期', 'Four weeks', null, line([
       ['当天', 'Day 0', '先盖着', 'Leave it covered', '保护膜照师傅说的时间留着，不要掀开来看。', 'Keep the film on as long as the artist said. Do not lift it to look.'],
       ['第 1–3 天', 'Days 1–3', '轻洗，薄涂', 'Wash and keep it light', '温水、无香料的皂，拍干，薄薄一层护理膏。渗一点墨和透明液体是常见的。', 'Lukewarm water, unscented soap, pat dry, a thin layer of ointment. A little ink and clear fluid is common.'],
@@ -204,6 +207,7 @@ Question: are design and touch-up included?</pre><button type="button" class="ch
   const body = hero('给刚入门的纹身师', 'For artists starting out', '手艺好，不该只靠 Insta 被看见。', 'Good work should not depend on Instagram alone.',
     '你有天分，只是还没有名气。这份指南给你多一条路：让正在找纹身的人，按风格和地区找到你。', 'You have the talent, just not the name yet. This guide gives you a second way in: people already looking for a tattoo can find you by style and area.',
     btn(`${root}artists/sample/`, '看档案长什么样', 'See a sample profile', true) + btn('#prepare', '现在可以准备什么', 'What to prepare now'))
+    + `<section class="sec film-sec">${film('feed', ['左边是动态：新贴文一直来，你的作品往下沉。右边是你自己的一页：客人搜「槟城 细线」「小图 多少钱」就找到它。', 'On a feed, new posts keep arriving and your piece sinks. On a page of your own, people searching for fine line in Penang or small tattoo prices find it.'], ['示意。名录开放、开始有人搜到之后才会这样运作，需要时间累积。', 'A diagram. It works this way once the directory is open and searches start to arrive, which takes time.'])}</section>`
     + sec(1, '只有 Insta，卡在哪里', 'Where Instagram alone gets stuck', null, cards([
       ['要先刷到你', 'They have to scroll past you', '客人不知道你的名字，就很难主动找到你。', 'If they do not know your name, it is hard to look you up.'],
       ['粉丝少，看起来就不可靠', 'Few followers looks like low skill', '客人拿粉丝数当手艺看，但这两件事没有关系。', 'Clients read follower counts as skill. The two are not the same thing.'],

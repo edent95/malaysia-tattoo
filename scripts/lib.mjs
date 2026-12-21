@@ -47,6 +47,8 @@ export const bars = (rows, max, cap) => {
         <div class="bar-row"><p class="bar-label">${T(r[0], r[1])}<span class="tag${r[4] ? '' : ' est'}">${r[4] ? T('报道', 'Reported') : T('估算', 'Estimate')}</span></p><div class="bar-track"><span class="bar-fill${r[4] ? '' : ' est'}" style="--i:${i};left:${(r[2] / max * 100).toFixed(2)}%;width:${((r[3] - r[2]) / max * 100).toFixed(2)}%"></span></div><p class="bar-val">RM ${rm(r[2])} – ${rm(r[3])}</p></div>`).join('')}
       </div><figcaption>${T(cap[0], cap[1])}</figcaption></figure>`;
 };
+// a film drawn by assets/films.js: [what it shows, for screen readers], [caption]
+export const film = (kind, says, cap) => `<figure class="film"><div class="film-box" data-film="${kind}"></div><p class="sr">${T(says[0], says[1])}</p><figcaption>${T(cap[0], cap[1])}</figcaption></figure>`;
 export const btn = (href, zh, en, solid) => `<a class="btn${solid ? ' solid' : ''}" href="${href}">${T(zh, en)}</a>`;
 export const next = (...links) => `<p class="next">${links.join('\n      ')}</p>`;
 
@@ -107,6 +109,7 @@ ${body}
   </footer>
 </div>
 <script src="${root}assets/site.js"></script>
+<script src="${root}assets/films.js" defer></script>
 </body>
 </html>
 `;

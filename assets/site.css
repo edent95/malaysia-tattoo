@@ -346,3 +346,32 @@ html[data-lang="en"] body{font-family:'Iowan Old Style',Georgia,'Times New Roman
 
 /* root page and 404: only shown when the redirect does not run */
 .choose{min-height:100vh;display:grid;align-content:center;gap:24px}
+
+/* ---- films drawn by code (assets/films.js) ---- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.film{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 10px}
+.film-box{grid-column:1/-1}
+.film>.film-pause{position:relative;inset:auto;margin-top:2px}
+.film-box{border:1px solid var(--ink);background:var(--card)}
+html:not(.js) .film-box{display:none}
+.film-on{position:relative;overflow:hidden}
+.film-on>svg{visibility:hidden;position:absolute;inset:0}
+.film-cv{display:block;position:absolute;inset:0;width:100%;height:100%}
+.film-sec{padding:clamp(28px,5vw,56px) 0}
+.film-sec h2{margin-bottom:22px}
+.film-sec .film,.film-in .film{max-width:860px;margin-inline:auto}
+.film-in{margin-top:clamp(28px,4vw,44px)}
+.live{position:relative}
+.live .spec .aging{visibility:hidden}
+.film-pause{position:absolute;right:8px;bottom:8px;z-index:2;width:44px;height:44px;border:0;background:none;color:#1b1815;font:11px/1 var(--mono);cursor:pointer;display:grid;place-items:center}
+.film-pause::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#f2ecdf;border:1px solid #1b1815;z-index:-1}
+.chip-pause{position:relative;width:44px;height:44px}.chip-pause .film-pause{right:0;bottom:0}
+.newband{position:relative;isolation:isolate;overflow:hidden}
+.ink-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* moving between pages: the new page spreads out like a drop of ink */
+@view-transition{navigation:auto}
+@keyframes ink-in{from{clip-path:circle(0 at 50% 0)}to{clip-path:circle(150vmax at 50% 0)}}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:ink-in .55s cubic-bezier(.5,0,.2,1);mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-new(root){animation:none}}
+@media print{.film-pause{display:none}}
