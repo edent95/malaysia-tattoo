@@ -218,7 +218,7 @@
       }
       if (here > 0) { /* needle, tip reaching its depth */
         var hit = 0.5 + 0.5 * Math.cos(t * 16 + k), y = mix(top - 20, D[k], hit) - 140 * (1 - here); c.globalAlpha = here;
-        c.strokeStyle = '#4a4540'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 60); c.stroke(); c.fillStyle = TAT; rr(c, x - 10, y - 260, 20, 200, 5); c.fill();
+        c.strokeStyle = '#8a8178'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 60); c.stroke(); c.fillStyle = TAT; rr(c, x - 10, y - 260, 20, 200, 5); c.fill(); c.strokeStyle = '#f2ecdf'; c.lineWidth = 2; c.stroke();
       }
       c.globalAlpha = es(t, 6.2, 7) * out; /* the same line seen from above */
       if (c.globalAlpha) {
