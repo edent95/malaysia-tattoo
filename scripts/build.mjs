@@ -3,13 +3,25 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { T, P, nav, sec, sub, note, dots, checks, cards, warns, panel, faq, line, bars, btn, next, page, film } from './lib.mjs';
+import { T, P, nav, sec, sub, note, dots, checks, cards, warns, panel, faq, line, bars, btn, next, page, film, fold, bodymap } from './lib.mjs';
 import { icon } from './icons.mjs';
 import { STYLES } from './styles.mjs';
 import { emit, finish } from './emit.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = (path, html) => emit(path, html.replace(/[ 	]+$/gm, ''));
+const LEAD = /<p class="lead" lang="zh-Hans">([\s\S]*?)<\/p>\s*<p class="lead" lang="en">([\s\S]*?)<\/p>/g;
+const TICKED = /<li><svg class="tick"[\s\S]*?<\/svg><p><b>([\s\S]*?)<\/b>([\s\S]*?)<\/p><\/li>/g;
+const pairs = (t) => t.match(/<span lang="zh-Hans">([\s\S]*?)<\/span><span lang="en">([\s\S]*?)<\/span>/).slice(1);
+// the sentence under each picture of a trio moves into one fold below the three
+const trio = (html) => html.replace(/<div class="trio[\s\S]*?<\/figure>\s*<\/div>/g, (t) => {
+  const zh = [], en = [];
+  const short = t.replace(/<\/b>(<span lang="zh-Hans">[\s\S]*?<\/span><span lang="en">[\s\S]*?<\/span>)<\/p>/g, (_, d) => { const [z, e] = pairs(d); zh.push(z); en.push(e); return '</b></p>'; });
+  return zh.length ? `${short}\n      <div class="under">${fold(P(zh.join(' '), en.join(' ')))}</div>` : t;
+});
+const tidy = (html) => trio(html.replace(LEAD, (_, z, e) => fold(P(z, e)))
+  .replace(TICKED, (_, b, d) => { const [z, e] = pairs(b); return cards([[z, e, ...pairs(d)]]).replace(/^<ul[^>]*>\s*|\s*<\/ul>$/g, ''); })
+  .replace(/<ol class="standards reveal">([\s\S]*?)<\/ol>/g, (_, li) => `<ul class="tiles n-${li.split('class="tile ').length - 1}">${li}</ul>`));
+const out = (path, html) => emit(path, tidy(html).replace(/[ \t]+$/gm, ''));
 const hero = (kz, ke, hz, he, sz, se, links = '') => `
     <section class="page-hero">
       <p class="kicker mono">${T(kz, ke)}</p>
@@ -53,11 +65,10 @@ STYLES.forEach((s, i) => {
         <figure><div class="aged-spec" data-specimen="${s.kind}" style="--b:${s.blur[k]}px;--o:${s.op[k]}"></div><p><b>${T(...n)}</b>${T(...s.age[k])}</p></figure>`).join('')}
       </div>${note('示意，不是量出来的。快慢因人而异，和部位、日晒、肤质、下针深浅都有关。', 'An illustration, not a measurement. It varies with placement, sun, skin and needle depth.')}`)
     + sec(2, '这一类里有什么', 'What is in this family', null, cards(s.types))
-    + sec(3, '纹在哪里合适', 'Where it works', null, two(
-      panel('比较合适', 'Works well', dots(3), s.good), panel('先想清楚', 'Think twice', dots(1), s.bad))
+    + sec(3, '纹在哪里合适', 'Where it works', null, bodymap(s.good, s.bad)
       + note('一般倾向，不是定律。你的师傅看过你的皮肤，以师傅说的为准。', 'General tendencies, not rules. Your artist has seen your skin; their word comes first.'))
     + sec(4, '挑师傅，看这四样', 'Four things to check in an artist', null, checks(s.checks)
-      + `<aside class="rookie"><p class="mono">${T('可以找新人吗？', 'Would a newcomer do?')}</p>${P(...s.rookie)}<p class="mono"><a href="${root}new-artists/">${T('看新人通道怎么审 →', 'How newcomers are checked →')}</a></p></aside>`)
+      + `<details class="rookie"><summary>${icon('sprout')}${T('可以找新人吗？', 'Would a newcomer do?')}</summary>${P(...s.rookie)}<p class="mono"><a href="${root}new-artists/">${T('看新人通道怎么审 →', 'How newcomers are checked →')}</a></p></details>`)
     + sec(5, '常被问到的', 'Often asked', null, faq(s.faq))
     + next(btn(`${root}#styles`, '← 全部六类', '← All six families'), btn(`${root}styles/${after.slug}/`, `下一类：${after.name[0]} →`, `Next: ${after.name[1]} →`));
   out(`styles/${s.slug}`, page({ root, title: s.title, desc: s.stand, body }));
@@ -79,7 +90,7 @@ STYLES.forEach((s, i) => {
         <li><b>D</b>${T('手掌大，RM 600–1,200（估算）', 'Palm-sized, RM 600–1,200 (estimate)')}</li>
       </ul></figure>`;
   const body = hero('价钱', 'Prices', '纹身多少钱？先看懂价钱是怎么来的。', 'What does a tattoo cost? First, how the price is made.',
-    '同一张图，换个尺寸、部位、师傅，价钱就不同。这一页帮你估一个范围，也告诉你比价前要先问什么。', 'The same design costs differently by size, placement and artist. This page helps you estimate a range, and tells you what to ask before comparing.')
+    '同一张图，换尺寸、部位、师傅，价钱就不同。', 'One design, many prices: size, placement and artist decide.')
     + `<section class="sec film-sec">${film('size', ['同一朵花从 2 厘米放大到手掌大：2 厘米时价钱停在最低消费 RM 200 到 250，5 厘米约 RM 200 到 400，手掌大约 RM 600 到 1,200。', 'One flower grows from 2 cm to palm size. At 2 cm the bill stays at the minimum charge, RM 200 to 250; 5 cm is about RM 200 to 400; palm size about RM 600 to 1,200.'], ['最低消费来自巴生谷公开报道，其他是没有来源的粗估，和下面的表同一组数字。', 'The minimum charge comes from public Klang Valley reports. The rest are rough, unsourced estimates, the same figures as the table below.'])}</section>`
     + sec(1, '目前查到和估的数字', 'What is known so far', null, `<div class="two">${bars([
       ['最低消费', 'Minimum charge', 200, 250, true], ['一小时', 'One hour', 350, 400, true], ['10cm 西式传统', '10 cm, Western traditional', 600, 700, true], ['5cm 以内小图', 'Under 5 cm', 200, 400, false], ['手掌大', 'Palm-sized', 600, 1200, false],
@@ -94,7 +105,7 @@ STYLES.forEach((s, i) => {
       ['部位', 'Placement', '肋骨、手指、脖子比较难纹，有些师傅会加价。', 'Ribs, fingers and neck are harder; some artists charge more.'],
       ['定制还是 Flash', 'Custom or flash', '定制多了设计和改稿的时间。现成图稿通常价钱固定。', 'Custom adds design and revisions. Flash is usually a fixed price.'],
       ['师傅的经验', 'The artist', '排期满的老师傅收得高。新人通常低一些，低多少要写清楚原因。', 'Booked-out artists charge more. Newcomers usually charge less, and should say why.'],
-    ]) + `<aside class="rookie"><p class="mono">${T('算一次给你看', 'A worked example')}</p>${P('报道里的时薪是 RM 350 到 400。一件要三小时的图：3 × 350 = RM 1,050，3 × 400 = RM 1,200。再问设计费和补色算不算在里面，就是你真正要付的数。', 'The reported hourly rate is RM 350 to 400. For a three-hour piece: 3 × 350 = RM 1,050 and 3 × 400 = RM 1,200. Then ask whether design and touch-up are included, and you have the real figure.')}</aside>`)
+    ]) + `<details class="rookie"><summary>${icon('coin')}${T('算一次给你看', 'A worked example')}</summary>${P('报道里的时薪是 RM 350 到 400。一件要三小时的图：3 × 350 = RM 1,050，3 × 400 = RM 1,200。再问设计费和补色算不算在里面，就是你真正要付的数。', 'The reported hourly rate is RM 350 to 400. For a three-hour piece: 3 × 350 = RM 1,050 and 3 × 400 = RM 1,200. Then ask whether design and touch-up are included, and you have the real figure.')}</details>`)
     + sec(4, '比两个价钱之前，先问这四样', 'Four questions before comparing two prices', null, checks([
       ['设计费', 'Design fee', '画稿算不算在内；最后没纹的话收不收。', 'Is the drawing included, and is it charged if you do not go ahead?'],
       ['改稿次数', 'Rounds of changes', '免费改几次，再改怎么算。', 'How many are free, and what a further round costs.'],
@@ -106,9 +117,7 @@ STYLES.forEach((s, i) => {
       ['选 Flash', 'Choose flash', '少了设计时间，价钱一开始就清楚。', 'No design time, and the price is clear from the start.'],
       ['分次做', 'Split it', '大件本来就分次，请师傅先排好哪一部分先做。', 'Large work is done in sessions anyway. Ask which part comes first.'],
       ['找过审的新人', 'Try a checked newcomer', '线条简单的小图，新人做得好又比较负担得起。', 'For small, simple line work, a good newcomer can be affordable.'],
-    ]) + sub('太便宜的五个警讯', 'Five signs that a price is too low') + warns([
-      ['价钱远低于同城其他店的最低消费，又说不出原因。', 'Far below other studios’ minimum, with no reason given.'], ['只有刚纹好的照片，要愈合照拿不出来。', 'Only fresh photos; no healed ones on request.'], ['针和墨杯不是当着你的面拆封。', 'Needles and ink cups are not unwrapped in front of you.'], ['订金和补色没有书面规则，还催你当天决定。', 'No written deposit or touch-up rule, and pressure to decide today.'], ['作品集和别人的图一模一样。', 'A portfolio identical to someone else’s pictures.'],
-    ]))
+    ]) + sub('太便宜的五个警讯', 'Five signs that a price is too low') + warns())
     + next(btn(`${root}first-tattoo/`, '第一次纹身 →', 'Your first tattoo →', true), btn(`${root}new-artists/`, '新人师傅 →', 'New artists →'));
   out('prices', page({ root, title: ['马来西亚纹身价钱：多少钱才合理', 'Tattoo prices in Malaysia: how much in RM'], desc: ['马来西亚纹身大概多少钱：最低消费、时薪、5cm 和 10cm、半臂全臂，以及比价前要问的四件事。', 'What a tattoo costs in Malaysia in ringgit: minimum charge, hourly rate, 5 cm and 10 cm pieces, half and full sleeves, and what to ask before you compare quotes.'], body }));
 }
@@ -118,6 +127,7 @@ STYLES.forEach((s, i) => {
   const root = '../';
   const body = hero('第一次纹身', 'Your first tattoo', '第一次纹身，从想到纹完要走的六步。', 'Your first tattoo, in six steps.',
     '不用急。前三步想清楚，后面就轻松。', 'Take your time. Get the first three steps right and the rest is easy.')
+    + `<section class="sec film-sec">${film('stencil', ['一张图怎么到皮肤上：师傅先画稿，把稿印到皮肤上，再照着印子走线，最后擦干净。', 'How a drawing reaches the skin: the artist draws it, transfers it to the skin, tattoos along the print, then wipes it clean.'], ['示意。', 'A diagram.'])}</section>`
     + sec(1, '六步走完', 'The six steps', null, line([
       ['想', 'Think', '图和意思', 'Image and meaning', '存十张喜欢的图，过一个月再看，还喜欢的留下。', 'Save ten pictures. Look again in a month and keep what you still like.'],
       ['分类', 'Sort', '认出风格', 'Name the style', '对照六大类，知道自己要的是哪一类。', 'Match it to one of the six families.'],
@@ -127,6 +137,7 @@ STYLES.forEach((s, i) => {
       ['护理', 'Heal', '四个星期', 'Four weeks', '照师傅说的做，第 4 周拍愈合照。', 'Follow instructions and take a healed photo in week four.'],
     ], 'Six steps: think, sort, find, ask, sit, heal.'))
     + `<section class="sec film-sec"><h2>${T('为什么挑师傅比挑图重要：针的深浅', 'Why the artist matters more than the design: needle depth')}</h2>${film('depth', ['皮肤剖面：针太浅，颜色跟着表皮脱落；深度刚好，墨留在真皮；太深，墨散开变晕。', 'A cross-section of skin. Too shallow and the ink sheds with the surface; at the right depth it stays in the dermis; too deep and it spreads.'], ['示意，深浅和时间都不按比例。真实结果还看皮肤、部位和师傅的手。', 'A diagram, not to scale in depth or time. Real results also depend on skin, placement and the artist’s hand.'])}</section>`
+    + `<section class="sec"><h2>${T('哪里比较痛？', 'Where does it hurt more?')}</h2>${bodymap([['上臂', 'Upper arm', '肉多的地方轻一些。', 'Fleshy areas are easier.'], ['大腿、小腿', 'Thigh, calf', '肉多，比较受得了。', 'Fleshy, and easier to sit through.']], [['肋骨', 'Ribs', '贴着骨头，还跟着呼吸动。', 'Close to bone, and it moves as you breathe.'], ['手肘', 'Elbow', '贴着骨头。', 'Close to bone.'], ['脚背', 'Top of the foot', '贴着骨头。', 'Close to bone.']], ['轻一些', 'Easier'], ['比较痛', 'Hurts more'])}<p class="note" lang="zh-Hans">因人而异，多数人受得了。</p><p class="note" lang="en">It varies, and most people manage.</p></section>`
     + sec(2, '第一条讯息这样发', 'How to write the first message', ['师傅最怕只收到一句「多少钱」。把这几样一次讲完，回复会快很多，价钱也准很多。', 'Artists dread a message that only says “how much?”. Send these together and you get a faster, more accurate answer.'],
       `<div class="copybox"><pre data-copy lang="zh-Hans">你好，我想约一个纹身。
 图：（附 1 到 3 张参考图）
@@ -176,7 +187,7 @@ Question: are design and touch-up included?</pre><button type="button" class="ch
     ], 'Four stages of aftercare.'))
     + sec(2, '哪些正常，哪些要看医生', 'What is normal, and what needs a doctor', null, two(
       panel('多半正常', 'Usually normal', '', [['头两三天红、热、有点肿', 'Red, warm and slightly swollen for two or three days', '之后应该一天比一天好', 'It should improve day by day'], ['脱下来的皮有颜色', 'Coloured flakes', '是表皮，不是图掉了', 'That is surface skin, not your tattoo'], ['第 2 周看起来雾雾的', 'Cloudy in week two', '新皮还没长好', 'The new skin is still forming']]),
-      panel('去看医生', 'See a doctor', '', [['红肿一直往外扩', 'Redness that keeps spreading', '或出现红色条纹', 'Or red streaks'], ['流脓、有异味', 'Pus or a bad smell', '不要自己挤', 'Do not squeeze it'], ['发烧，或几天后反而更痛', 'Fever, or pain that grows after a few days', '不要等', 'Do not wait']])))
+      panel('去看医生', 'See a doctor', '', [['红肿一直往外扩', 'Redness that keeps spreading', '或出现红色条纹', 'Or red streaks'], ['流脓、有异味', 'Pus or a bad smell', '不要自己挤', 'Do not squeeze it'], ['发烧，或几天后反而更痛', 'Fever, or pain that grows after a few days', '不要等', 'Do not wait']], true)))
     + sec(3, '在马来西亚特别要注意', 'Particular to Malaysia', null, cards([
       ['流汗', 'Sweat', '闷热天汗多，用干净的纸巾轻轻按干，不要让它一直闷着。', 'On humid days, dab sweat away with clean tissue and do not let it stay trapped.'],
       ['太阳', 'Sun', '没愈合前用宽松衣服遮，不要涂防晒。愈合后每次出门都涂。', 'Cover it with loose clothing until healed, not sunscreen. After that, use sunscreen every time.'],
@@ -206,7 +217,7 @@ Question: are design and touch-up included?</pre><button type="button" class="ch
     ['未满 18 岁不纹', 'No one under 18', '没有例外', 'No exception', '一样，不放宽', 'Same, not relaxed'],
   ];
   const body = hero('给刚入门的纹身师', 'For artists starting out', '手艺好，不该只靠 Insta 被看见。', 'Good work should not depend on Instagram alone.',
-    '你有天分，只是还没有名气。这份指南给你多一条路：让正在找纹身的人，按风格和地区找到你。', 'You have the talent, just not the name yet. This guide gives you a second way in: people already looking for a tattoo can find you by style and area.',
+    '让正在找纹身的人，按风格和地区找到你。', 'Be found by style and area, by people already looking.',
     btn(`${root}artists/sample/`, '看档案长什么样', 'See a sample profile', true) + btn('#prepare', '现在可以准备什么', 'What to prepare now'))
     + `<section class="sec film-sec">${film('feed', ['左边是动态：新贴文一直来，你的作品往下沉。右边是你自己的一页：客人搜「槟城 细线」「小图 多少钱」就找到它。', 'On a feed, new posts keep arriving and your piece sinks. On a page of your own, people searching for fine line in Penang or small tattoo prices find it.'], ['示意。名录开放、开始有人搜到之后才会这样运作，需要时间累积。', 'A diagram. It works this way once the directory is open and searches start to arrive, which takes time.'])}</section>`
     + sec(1, '只有 Insta，卡在哪里', 'Where Instagram alone gets stuck', null, cards([
@@ -245,7 +256,7 @@ Question: are design and touch-up included?</pre><button type="button" class="ch
         ['店里的卫生照片', 'Hygiene photos', '针的包装、包膜、手套、丢针的盒子。', 'Needle packs, wrapping, gloves, sharps box.'],
         ['带你的人', 'Your mentor', '名字和店名，先问过他愿不愿意确认。', 'Name and studio, once they agree to confirm.'],
         ['一段自我介绍', 'A short introduction', '三句：几时开始、跟谁学、最想做哪一类。', 'Three lines: when you began, who taught you, what you most want to make.'],
-      ]).replace('class="standards', 'id="prepare" class="standards')
+      ]).replace('class="tiles', 'id="prepare" class="tiles')
       + sub('Insta 贴文照这样写，客人少问一轮', 'Write captions like this and save a round of questions')
       + `<div class="copybox"><pre data-copy lang="zh-Hans">细线小花 / Fine line floral
 尺寸：8cm
@@ -313,9 +324,32 @@ Booking: link in bio</pre><button type="button" class="chip" data-copy-btn>${T('
   out('artists/sample', page({ root, title: ['示例档案：师傅 A', 'Sample profile: Artist A'], desc: ['示例档案，内容是编的。', 'A sample profile with invented content.'], noindex: true, body }));
 }
 
+/* ---------- content used by the hand-written pages ---------- */
+const HOME = {
+  layers: [
+    ['每位师傅公开三个数', 'Three numbers per artist', '最低消费、时薪或每次收费、订金规则。', 'Minimum charge, hourly or per-session rate, and the deposit rule.'],
+    ['作品带价钱', 'Work with prices', '每件作品标尺寸、部位、风格、花了几小时、收了多少。比任何价目表都直观。', 'Each piece shows size, placement, style, hours and what was charged. Clearer than any price list.'],
+    ['全马参考范围', 'A range for the country', '由真实作品的价钱算出来，按尺寸、风格、城市显示。样本少就标明少。', 'Worked out from real pieces, shown by size, style and city. A thin sample is marked as thin.'],
+  ],
+  words: [
+    ['Flash', 'Flash', '现成图稿。师傅事先画好的图，照着纹，价钱通常固定。', 'A design the artist drew in advance. Usually a fixed price.'],
+    ['Custom', 'Custom', '定制。按你的想法从头设计，通常要订金或设计费。', 'Designed from your idea. Usually needs a deposit or a design fee.'],
+    ['Freehand', 'Freehand', '手绘上稿。不用转印，直接在皮肤上画稿再纹。', 'Drawn straight onto the skin, without a stencil, then tattooed.'],
+    ['Session', 'Session', '一次。坐下来纹一次的时间，大件要分好几次。', 'One sitting. Large pieces take several.'],
+    ['Touch-up', 'Touch-up', '补色。愈合后把掉色、断线的地方补上。', 'Redoing spots that lost ink or broke after healing.'],
+    ['Cover-up', 'Cover-up', '遮盖。用新图盖住旧纹身，比空白皮肤难，也更贵。', 'A new design over an old tattoo. Harder than blank skin, and it costs more.'],
+    ['愈合照', 'Healed photo', '纹完至少四到六周后拍的，才看得出真实效果。', 'Taken at least four to six weeks later, when the real result shows.'],
+    ['Second skin', 'Second skin', '保护膜。纹完贴的透明透气膜，几时拆听师傅的。', 'The clear breathable film put on afterwards. The artist says when it comes off.'],
+  ],
+};
+const FINE = {
+  good: [['前臂内侧', 'Inner forearm', '皮肤平、少摩擦', 'Flat skin, little friction'], ['上臂', 'Upper arm', '平时衣服遮着，晒得少', 'Usually covered, so less sun'], ['小腿、大腿外侧', 'Calf, outer thigh', '面积够，图可以放大一点', 'Enough room to size the piece up'], ['肩胛、上背', 'Shoulder blade, upper back', '少晒、少拉扯', 'Little sun, little stretching']],
+  bad: [['手指、手掌侧', 'Fingers, side of the hand', '天天洗、天天磨，常要补', 'Washed and rubbed daily; often needs redoing'], ['脚、脚踝内侧', 'Feet, inner ankle', '鞋袜摩擦', 'Rubbed by shoes and socks'], ['手肘、膝盖、关节', 'Elbows, knees, joints', '皮厚又常弯', 'Thick skin that bends constantly'], ['常晒到的地方', 'Skin that is always in the sun', '马来西亚的太阳全年都在，愈合后要防晒', 'The Malaysian sun is year-round; use sunscreen once healed']],
+};
+
 /* ---------- the two hand-written pages: sync the nav, then split like the rest ---------- */
 for (const [path, root] of [['', './'], ['styles/fine-line', '../../']]) {
   const src = readFileSync(join(ROOT, 'src', path, 'index.html'), 'utf8');
-  out(path, src.replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n)).replace(/(<nav aria-label="Sections">)[\s\S]*?(<\/nav>)/, (_, a, b) => `${a}\n        ${nav(root)}\n      ${b}`));
+  out(path, src.replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n)).replace('{{warns}}', () => warns()).replace(/\{\{cards:(\w+)\}\}/g, (_, n) => cards(HOME[n])).replace('{{bodymap}}', () => bodymap(FINE.good, FINE.bad)).replace(/(<nav aria-label="Sections">)[\s\S]*?(<\/nav>)/, (_, a, b) => `${a}\n        ${nav(root)}\n      ${b}`));
 }
 finish();

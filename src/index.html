@@ -38,7 +38,7 @@
   </div>
 
   <header class="mast">
-    <p class="mast-title" aria-label="Malaysia Tattoo Guide"><span>Malaysia</span><span>Tattoo Guide</span></p>
+    <p class="mast-title" data-ink="mast" aria-label="Malaysia Tattoo Guide"><span>Malaysia</span><span>Tattoo Guide</span></p>
     <p class="mast-sub mono">
       <span><span lang="zh-Hans">马来西亚纹身指南</span><span lang="en">A guide, not a marketplace</span></span>
       <span><span lang="zh-Hans">不经手付款 · 不抽佣 · 没有付费排名</span><span lang="en">No payments · No commission · No paid ranking</span></span>
@@ -51,8 +51,8 @@
         <p class="kicker mono"><span lang="zh-Hans">纹之前先读这个</span><span lang="en">Read this before the needle</span></p>
         <h1 lang="zh-Hans">每种风格是什么、多少钱才合理、找谁纹才放心。</h1>
         <h1 lang="en">What each style is, what it should cost, and who to trust.</h1>
-        <p class="standfirst" lang="zh-Hans">先把资讯讲清楚：风格几年后会怎样、价钱包含什么、纹完那一个月怎么护理。只收录过得了公开标准的师傅。</p>
-        <p class="standfirst" lang="en">Plain information first: how a style looks years later, what a price includes, and how to care for it in the first month. Only artists who pass a public standard are listed.</p>
+        <p class="standfirst" lang="zh-Hans">先看懂，再决定找谁。</p>
+        <p class="standfirst" lang="en">Understand it first. Then choose who.</p>
         <p class="cta">
           <a class="btn solid" href="#styles"><span lang="zh-Hans">看六类风格</span><span lang="en">Six style families</span></a>
           <a class="btn" href="first-tattoo/"><span lang="zh-Hans">我是第一次</span><span lang="en">It is my first</span></a>
@@ -102,25 +102,22 @@
             </g>
           </svg>
         </div>
-        <figcaption>
-          <span lang="zh-Hans">示例，数字是编的。指南里每件作品都会这样标：部位、尺寸、花了几小时、收了多少。</span>
-          <span lang="en">A sample with invented numbers. Every piece in the guide is labelled this way: placement, size, hours and what was charged.</span>
-        </figcaption>
+        <figcaption><span lang="zh-Hans">示例，数字是编的。</span><span lang="en">A sample. The numbers are invented.</span></figcaption>
       </figure>
     </section>
 
     <section class="stats reveal" aria-label="The guide in three numbers">
       <div class="stat">
         <p class="stat-n"><span data-count="6">6</span><small><span lang="zh-Hans">大类</span><span lang="en">families</span></small></p>
-        <p><span lang="zh-Hans">风格。不列二十种名字，只讲分得出来的六类。</span><span lang="en">of styles. Not twenty names, just the six you can tell apart.</span></p>
+        <p><span lang="zh-Hans">风格</span><span lang="en">of styles</span></p>
       </div>
       <div class="stat">
         <p class="stat-n"><span data-count="3">3</span><small><span lang="zh-Hans">层</span><span lang="en">layers</span></small></p>
-        <p><span lang="zh-Hans">价钱资讯：每位师傅的三个数、带价钱的作品、全马参考范围。</span><span lang="en">of price information: three numbers per artist, priced pieces, and a range for the country.</span></p>
+        <p><span lang="zh-Hans">价钱资讯</span><span lang="en">of price information</span></p>
       </div>
       <div class="stat">
         <p class="stat-n"><span data-count="7">7</span><small><span lang="zh-Hans">条</span><span lang="en">rules</span></small></p>
-        <p><span lang="zh-Hans">入驻标准，公开写在这里。过了才收录。</span><span lang="en">an artist must meet, published here. Pass them, then get listed.</span></p>
+        <p><span lang="zh-Hans">入驻标准</span><span lang="en">to get listed</span></p>
       </div>
     </section>
 
@@ -129,14 +126,13 @@
       <div>
         <p class="kicker mono"><span lang="zh-Hans">给刚入门的纹身师</span><span lang="en">For artists starting out</span></p>
         <h2><span lang="zh-Hans">手艺好，不该只靠 Insta 被看见。</span><span lang="en">Good work should not depend on Instagram alone.</span></h2>
-        <p lang="zh-Hans">有天分、还没有名气的师傅，在这里按作品被找到，不按粉丝数。</p>
-        <p lang="en">Talented artists without a name yet are found here by their work, not their follower count.</p>
+        <p><span lang="zh-Hans">按作品被找到，不按粉丝数。</span><span lang="en">Found by the work, not the follower count.</span></p>
         <p class="cta"><a class="btn solid" href="new-artists/"><span lang="zh-Hans">我是新人师傅</span><span lang="en">I am a new artist</span></a><a class="btn" href="artists/sample/"><span lang="zh-Hans">看示例档案</span><span lang="en">Sample profile</span></a></p>
       </div>
       <ul>
-        <li class="reveal has-ic">{{icon:page}}<b><span lang="zh-Hans">一人一页</span><span lang="en">A page of your own</span></b><span lang="zh-Hans">作品、价钱、愈合照都在一个网址</span><span lang="en">Work, prices and healed photos at one link</span></li>
-        <li class="reveal has-ic">{{icon:turn}}<b><span lang="zh-Hans">新人位轮流上首页</span><span lang="en">Newcomers take turns on the home page</span></b><span lang="zh-Hans">每位时间一样长，不能花钱买</span><span lang="en">Equal time each, never for sale</span></li>
-        <li class="reveal has-ic">{{icon:healed}}<b><span lang="zh-Hans">件数放宽，安全不放宽</span><span lang="en">Fewer pieces, same safety</span></b><span lang="zh-Hans">3 件愈合作品就能申请，卫生照样现场查</span><span lang="en">Three healed pieces to apply; hygiene still checked on site</span></li>
+        <li class="reveal has-ic">{{icon:page}}<b><span lang="zh-Hans">一人一页</span><span lang="en">A page of your own</span></b></li>
+        <li class="reveal has-ic">{{icon:turn}}<b><span lang="zh-Hans">新人位轮流上首页</span><span lang="en">Newcomers take turns on the home page</span></b></li>
+        <li class="reveal has-ic">{{icon:healed}}<b><span lang="zh-Hans">件数放宽，安全不放宽</span><span lang="en">Fewer pieces, same safety</span></b></li>
       </ul>
     </section>
 
@@ -161,14 +157,9 @@
           <a class="family reveal" href="styles/fine-line/" style="--age-blur:.9px;--age-op:.5">
             <div data-specimen="fine" data-live></div>
             <div class="family-body">
-              <div class="family-head"><span class="mono family-no">01</span><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div>
+              <div class="family-head"><span class="mono family-no">01</span></div>
               <h3><span lang="zh-Hans">细线类</span><span lang="en">Fine line</span></h3>
-              <p class="family-inc"><span lang="zh-Hans">Fine line、极简、小字、微写实</span><span lang="en">Fine line, minimal, small lettering, micro realism</span></p>
-              <dl>
-                <div><dt><span lang="zh-Hans">几年后</span><span lang="en">Years later</span></dt><dd><span lang="zh-Hans">最容易晕开和变淡，太小太密的会糊。</span><span lang="en">Blurs and fades soonest; very small, dense pieces can turn muddy.</span></dd></div>
-                <div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span lang="zh-Hans">低到中，但常碰到最低消费。</span><span lang="en">Low to mid, but the minimum charge often applies.</span></dd></div>
-                <div><dt><span lang="zh-Hans">挑师傅看</span><span lang="en">Look for</span></dt><dd><span lang="zh-Hans">愈合一年以上的照片。</span><span lang="en">Photos healed for a year or more.</span></dd></div>
-              </dl>
+              <dl class="meter"><div><dt><span lang="zh-Hans">耐久</span><span lang="en">Holds</span></dt><dd><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></dd></div><div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span class="rm" aria-hidden="true"><i class="on">RM</i><i>RM</i><i>RM</i></span><span class="sr"><span lang="zh-Hans">低到中</span><span lang="en">low to mid</span></span></dd></div></dl>
               <p class="family-more mono"><span lang="zh-Hans">读这一类 →</span><span lang="en">Read this family →</span></p>
             </div>
           </a>
@@ -177,14 +168,9 @@
           <a class="family reveal" href="styles/black-and-grey/" style="--age-blur:.2px;--age-op:.9">
             <div data-specimen="black" data-live></div>
             <div class="family-body">
-              <div class="family-head"><span class="mono family-no">02</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+              <div class="family-head"><span class="mono family-no">02</span></div>
               <h3><span lang="zh-Hans">黑灰类</span><span lang="en">Black and grey</span></h3>
-              <p class="family-inc"><span lang="zh-Hans">Blackwork、黑灰写实、点刺、几何、曼陀罗</span><span lang="en">Blackwork, black-and-grey realism, dotwork, geometric, mandala</span></p>
-              <dl>
-                <div><dt><span lang="zh-Hans">几年后</span><span lang="en">Years later</span></dt><dd><span lang="zh-Hans">耐看，黑色最稳。</span><span lang="en">Holds well; black is the most stable ink.</span></dd></div>
-                <div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span lang="zh-Hans">中到高，写实最贵。</span><span lang="en">Mid to high; realism costs the most.</span></dd></div>
-                <div><dt><span lang="zh-Hans">挑师傅看</span><span lang="en">Look for</span></dt><dd><span lang="zh-Hans">渐层干不干净、大面积黑色匀不匀。</span><span lang="en">Clean shading, even solid black.</span></dd></div>
-              </dl>
+              <dl class="meter"><div><dt><span lang="zh-Hans">耐久</span><span lang="en">Holds</span></dt><dd><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></dd></div><div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span class="rm" aria-hidden="true"><i class="on">RM</i><i class="on">RM</i><i>RM</i></span><span class="sr"><span lang="zh-Hans">中</span><span lang="en">mid</span></span></dd></div></dl>
               <p class="family-more mono"><span lang="zh-Hans">读这一类 →</span><span lang="en">Read this family →</span></p>
             </div>
           </a>
@@ -193,14 +179,9 @@
           <a class="family reveal" href="styles/oriental/" style="--age-blur:.2px;--age-op:.9">
             <div data-specimen="oriental" data-live></div>
             <div class="family-body">
-              <div class="family-head"><span class="mono family-no">03</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+              <div class="family-head"><span class="mono family-no">03</span></div>
               <h3><span lang="zh-Hans">东方类</span><span lang="en">Oriental</span></h3>
-              <p class="family-inc"><span lang="zh-Hans">日式（龙、鲤鱼）、中式神像、书法、Brushwork</span><span lang="en">Japanese (dragon, koi), Chinese deities, calligraphy, brushwork</span></p>
-              <dl>
-                <div><dt><span lang="zh-Hans">几年后</span><span lang="en">Years later</span></dt><dd><span lang="zh-Hans">粗线大色块，很耐久。</span><span lang="en">Bold lines and large colour fields last.</span></dd></div>
-                <div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span lang="zh-Hans">高，多半按次或按整件算。</span><span lang="en">High; usually priced per session or per piece.</span></dd></div>
-                <div><dt><span lang="zh-Hans">挑师傅看</span><span lang="en">Look for</span></dt><dd><span lang="zh-Hans">构图是否顺着身体走、是否原创。</span><span lang="en">Composition that follows the body; original drawing.</span></dd></div>
-              </dl>
+              <dl class="meter"><div><dt><span lang="zh-Hans">耐久</span><span lang="en">Holds</span></dt><dd><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></dd></div><div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span class="rm" aria-hidden="true"><i class="on">RM</i><i class="on">RM</i><i class="on">RM</i></span><span class="sr"><span lang="zh-Hans">高</span><span lang="en">high</span></span></dd></div></dl>
               <p class="family-more mono"><span lang="zh-Hans">读这一类 →</span><span lang="en">Read this family →</span></p>
             </div>
           </a>
@@ -209,14 +190,9 @@
           <a class="family reveal" href="styles/western-traditional/" style="--age-blur:.2px;--age-op:.9">
             <div data-specimen="western" data-live></div>
             <div class="family-body">
-              <div class="family-head"><span class="mono family-no">04</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+              <div class="family-head"><span class="mono family-no">04</span></div>
               <h3><span lang="zh-Hans">西式传统类</span><span lang="en">Western traditional</span></h3>
-              <p class="family-inc"><span lang="zh-Hans">Old school、Neo-traditional</span><span lang="en">Old school, neo-traditional</span></p>
-              <dl>
-                <div><dt><span lang="zh-Hans">几年后</span><span lang="en">Years later</span></dt><dd><span lang="zh-Hans">粗线加实色，最耐久。</span><span lang="en">Thick outline plus solid colour: the longest lasting.</span></dd></div>
-                <div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span lang="zh-Hans">中。</span><span lang="en">Mid.</span></dd></div>
-                <div><dt><span lang="zh-Hans">挑师傅看</span><span lang="en">Look for</span></dt><dd><span lang="zh-Hans">线条稳不稳、颜色饱不饱。</span><span lang="en">Steady lines, saturated colour.</span></dd></div>
-              </dl>
+              <dl class="meter"><div><dt><span lang="zh-Hans">耐久</span><span lang="en">Holds</span></dt><dd><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></dd></div><div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span class="rm" aria-hidden="true"><i class="on">RM</i><i class="on">RM</i><i>RM</i></span><span class="sr"><span lang="zh-Hans">中</span><span lang="en">mid</span></span></dd></div></dl>
               <p class="family-more mono"><span lang="zh-Hans">读这一类 →</span><span lang="en">Read this family →</span></p>
             </div>
           </a>
@@ -225,14 +201,9 @@
           <a class="family reveal" href="styles/colour/" style="--age-blur:.5px;--age-op:.7">
             <div data-specimen="colour" data-live></div>
             <div class="family-body">
-              <div class="family-head"><span class="mono family-no">05</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></div>
+              <div class="family-head"><span class="mono family-no">05</span></div>
               <h3><span lang="zh-Hans">彩色类</span><span lang="en">Colour</span></h3>
-              <p class="family-inc"><span lang="zh-Hans">彩色写实、水彩、插画风</span><span lang="en">Colour realism, watercolour, illustrative</span></p>
-              <dl>
-                <div><dt><span lang="zh-Hans">几年后</span><span lang="en">Years later</span></dt><dd><span lang="zh-Hans">浅色和无边线的褪得快，怕晒。</span><span lang="en">Light colours and pieces without outlines fade faster; sun is the enemy.</span></dd></div>
-                <div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span lang="zh-Hans">高，时间长。</span><span lang="en">High; long hours.</span></dd></div>
-                <div><dt><span lang="zh-Hans">挑师傅看</span><span lang="en">Look for</span></dt><dd><span lang="zh-Hans">肤色较深时的上色效果。</span><span lang="en">How colour sits on darker skin.</span></dd></div>
-              </dl>
+              <dl class="meter"><div><dt><span lang="zh-Hans">耐久</span><span lang="en">Holds</span></dt><dd><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></dd></div><div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span class="rm" aria-hidden="true"><i class="on">RM</i><i class="on">RM</i><i class="on">RM</i></span><span class="sr"><span lang="zh-Hans">高</span><span lang="en">high</span></span></dd></div></dl>
               <p class="family-more mono"><span lang="zh-Hans">读这一类 →</span><span lang="en">Read this family →</span></p>
             </div>
           </a>
@@ -241,14 +212,9 @@
           <a class="family reveal" href="styles/handwork/" style="--age-blur:.5px;--age-op:.7">
             <div data-specimen="hand" data-live></div>
             <div class="family-body">
-              <div class="family-head"><span class="mono family-no">06</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></div>
+              <div class="family-head"><span class="mono family-no">06</span></div>
               <h3><span lang="zh-Hans">传统手工类</span><span lang="en">Traditional handwork</span></h3>
-              <p class="family-inc"><span lang="zh-Hans">婆罗洲 Iban 手敲、Sak Yant、Hand-poke</span><span lang="en">Borneo Iban hand-tapping, Sak Yant, hand-poke</span></p>
-              <dl>
-                <div><dt><span lang="zh-Hans">几年后</span><span lang="en">Years later</span></dt><dd><span lang="zh-Hans">看师傅功力。</span><span lang="en">Depends on the practitioner.</span></dd></div>
-                <div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span lang="zh-Hans">差距大。</span><span lang="en">Varies widely.</span></dd></div>
-                <div><dt><span lang="zh-Hans">挑师傅看</span><span lang="en">Look for</span></dt><dd><span lang="zh-Hans">师承和文化背景，图案的含义有没有讲清楚。</span><span lang="en">Lineage and cultural background; whether the meaning is explained.</span></dd></div>
-              </dl>
+              <dl class="meter"><div><dt><span lang="zh-Hans">耐久</span><span lang="en">Holds</span></dt><dd><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></dd></div><div><dt><span lang="zh-Hans">价钱</span><span lang="en">Price</span></dt><dd><span lang="zh-Hans">差距大</span><span lang="en">Varies</span></dd></div></dl>
               <p class="family-more mono"><span lang="zh-Hans">读这一类 →</span><span lang="en">Read this family →</span></p>
             </div>
           </a>
@@ -267,21 +233,8 @@
         <p class="lead" lang="en">A tattoo is not a product with a price tag: the same design changes price with size, placement and artist. So there is no price list. There are three layers instead.</p>
       </div>
 
+      {{cards:layers}}
       <div class="price-grid">
-        <ol class="layers reveal">
-          <li><div>
-            {{icon:coin}}<h3><span lang="zh-Hans">每位师傅公开三个数</span><span lang="en">Three numbers per artist</span></h3>
-            <p><span lang="zh-Hans">最低消费、时薪或每次收费、订金规则。</span><span lang="en">Minimum charge, hourly or per-session rate, and the deposit rule.</span></p>
-          </div></li>
-          <li><div>
-            {{icon:tag}}<h3><span lang="zh-Hans">作品带价钱</span><span lang="en">Portfolio pieces carry a price</span></h3>
-            <p><span lang="zh-Hans">每件作品标尺寸、部位、风格、花了几小时、收了多少。比任何价目表都直观。</span><span lang="en">Each piece shows size, placement, style, hours and what was charged. Clearer than any price list.</span></p>
-          </div></li>
-          <li><div>
-            {{icon:map}}<h3><span lang="zh-Hans">全马参考范围</span><span lang="en">A reference range for the country</span></h3>
-            <p><span lang="zh-Hans">由第二层的真实数据算出来，按尺寸、风格、城市显示。样本少就标明少。</span><span lang="en">Worked out from layer two, shown by size, style and city. A thin sample is marked as thin.</span></p>
-          </div></li>
-        </ol>
 
         <div>
           <figure class="reveal" aria-label="Small pieces, RM 0 to 1,200. Minimum charge RM 200 to 250 (reported). One hour RM 350 to 400 (reported). 10 cm Western traditional RM 600 to 700 (reported). Under 5 cm RM 200 to 400 (estimate). Palm-sized RM 600 to 1,200 (estimate).">
@@ -292,10 +245,7 @@
               <div class="bar-row"><p class="bar-label"><span lang="zh-Hans">5cm 以内小图</span><span lang="en">Under 5 cm</span><span class="tag est"><span lang="zh-Hans">估算</span><span lang="en">Estimate</span></span></p><div class="bar-track"><span class="bar-fill est" style="--i:3;left:16.67%;width:16.67%"></span></div><p class="bar-val">RM 200 – 400</p></div>
               <div class="bar-row"><p class="bar-label"><span lang="zh-Hans">手掌大</span><span lang="en">Palm-sized</span><span class="tag est"><span lang="zh-Hans">估算</span><span lang="en">Estimate</span></span></p><div class="bar-track"><span class="bar-fill est" style="--i:4;left:50%;width:50%"></span></div><p class="bar-val">RM 600 – 1,200</p></div>
             </div>
-            <figcaption>
-              <span lang="zh-Hans">小件，刻度 RM 0 到 1,200。实心：巴生谷公开报道里的数字（SAYS、Shopee Blog，年份不一，2026-12-21 读取）。斜纹：粗估，没有来源，拿到真实成交价后会替换。</span>
-              <span lang="en">Small pieces, scale RM 0 to 1,200. Solid: figures reported in public Klang Valley write-ups (SAYS, Shopee Blog; mixed years, read 21 Dec 2026). Hatched: rough estimates with no source, to be replaced by real prices.</span>
-            </figcaption>
+            <figcaption><span lang="zh-Hans">实心：公开报道。斜纹：粗估。</span><span lang="en">Solid: reported. Hatched: rough estimate.</span> <details class="fold"><summary><span lang="zh-Hans">说明</span><span lang="en">More</span></summary><p lang="zh-Hans">小件，刻度 RM 0 到 1,200。实心：巴生谷公开报道里的数字（SAYS、Shopee Blog，年份不一，2026-12-21 读取）。斜纹：粗估，没有来源，拿到真实成交价后会替换。</p><p lang="en">Small pieces, scale RM 0 to 1,200. Solid: figures reported in public Klang Valley write-ups (SAYS, Shopee Blog; mixed years, read 21 Dec 2026). Hatched: rough estimates with no source, to be replaced by real prices.</p></details></figcaption>
           </figure>
 
           <figure class="reveal bars-2" style="margin-top:26px;padding-top:22px;border-top:1px solid var(--hair)" aria-label="Large pieces, RM 0 to 15,000. Half sleeve RM 2,500 to 6,000 (estimate). Full sleeve RM 6,000 to 15,000 (estimate).">
@@ -303,22 +253,13 @@
               <div class="bar-row"><p class="bar-label"><span lang="zh-Hans">半臂</span><span lang="en">Half sleeve</span><span class="tag est"><span lang="zh-Hans">估算</span><span lang="en">Estimate</span></span></p><div class="bar-track"><span class="bar-fill est" style="left:16.67%;width:23.33%"></span></div><p class="bar-val">RM 2,500 – 6,000</p></div>
               <div class="bar-row"><p class="bar-label"><span lang="zh-Hans">全臂</span><span lang="en">Full sleeve</span><span class="tag est"><span lang="zh-Hans">估算</span><span lang="en">Estimate</span></span></p><div class="bar-track"><span class="bar-fill est" style="--i:1;left:40%;width:60%"></span></div><p class="bar-val">RM 6,000 – 15,000</p></div>
             </div>
-            <figcaption>
-              <span lang="zh-Hans">大件，刻度 RM 0 到 15,000。两行都是粗估，没找到公开数字。报道只覆盖巴生谷，槟城、新山、东马要另外收集。</span>
-              <span lang="en">Large pieces, scale RM 0 to 15,000. Both rows are rough estimates; no public figure was found. The reports cover the Klang Valley only; Penang, Johor Bahru and East Malaysia need their own numbers.</span>
-            </figcaption>
+            <figcaption><span lang="zh-Hans">实心：公开报道。斜纹：粗估。</span><span lang="en">Solid: reported. Hatched: rough estimate.</span> <details class="fold"><summary><span lang="zh-Hans">说明</span><span lang="en">More</span></summary><p lang="zh-Hans">大件，刻度 RM 0 到 15,000。两行都是粗估，没找到公开数字。报道只覆盖巴生谷，槟城、新山、东马要另外收集。</p><p lang="en">Large pieces, scale RM 0 to 15,000. Both rows are rough estimates; no public figure was found. The reports cover the Klang Valley only; Penang, Johor Bahru and East Malaysia need their own numbers.</p></details></figcaption>
           </figure>
         </div>
       </div>
 
       <h3 class="subhead"><span lang="zh-Hans">太便宜的五个警讯</span><span lang="en">Five signs that a price is too low</span></h3>
-      <ul class="warns">
-        <li><span><span lang="zh-Hans">价钱远低于同城其他店的最低消费。</span><span lang="en">A price far below the minimum charge other studios in the city quote.</span></span></li>
-        <li><span><span lang="zh-Hans">只有刚纹好的照片，要愈合照拿不出来。</span><span lang="en">Only fresh photos; no healed ones on request.</span></span></li>
-        <li><span><span lang="zh-Hans">针和墨杯不是当着你的面拆封。</span><span lang="en">Needles and ink cups are not unwrapped in front of you.</span></span></li>
-        <li><span><span lang="zh-Hans">订金和补色没有书面规则，还催你当天决定。</span><span lang="en">No written deposit or touch-up rule, and pressure to decide today.</span></span></li>
-        <li><span><span lang="zh-Hans">作品集和别人的图一模一样。</span><span lang="en">A portfolio identical to someone else’s pictures.</span></span></li>
-      </ul>
+      {{warns}}
       <p class="more"><a class="btn" href="prices/"><span lang="zh-Hans">价钱怎么来的，看完整版 →</span><span lang="en">How prices are made, in full →</span></a></p>
     </section>
 
@@ -334,36 +275,28 @@
         <ol class="care reveal">
           <li style="--i:0">
             <p class="when mono"><span lang="zh-Hans">当天</span><span lang="en">Day 0</span></p>
-            {{icon:cover}}<h3><span lang="zh-Hans">先盖着</span><span lang="en">Leave it covered</span></h3>
-            <dl>
+            {{icon:cover}}<details class="step"><summary><h3><span lang="zh-Hans">先盖着</span><span lang="en">Leave it covered</span></h3></summary><dl>
               <div><dt><span lang="zh-Hans">要做</span><span lang="en">Do</span></dt><dd><span lang="zh-Hans">保护膜照师傅交代的时间留着。</span><span lang="en">Keep the film on for as long as the artist said.</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span><span lang="en">Avoid</span></dt><dd><span lang="zh-Hans">用手摸、掀开来看。</span><span lang="en">Touching it, or lifting the film to look.</span></dd></div>
-            </dl>
-          </li>
+            </dl></details></li>
           <li style="--i:1">
             <p class="when mono"><span lang="zh-Hans">第 1–3 天</span><span lang="en">Days 1–3</span></p>
-            {{icon:wash}}<h3><span lang="zh-Hans">轻洗，薄涂</span><span lang="en">Wash and keep it light</span></h3>
-            <dl>
+            {{icon:wash}}<details class="step"><summary><h3><span lang="zh-Hans">轻洗，薄涂</span><span lang="en">Wash and keep it light</span></h3></summary><dl>
               <div><dt><span lang="zh-Hans">要做</span><span lang="en">Do</span></dt><dd><span lang="zh-Hans">温水加无香料的皂轻洗，拍干，薄涂师傅建议的护理膏。</span><span lang="en">Lukewarm water and unscented soap, pat dry, a thin layer of what the artist recommended.</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span><span lang="en">Avoid</span></dt><dd><span lang="zh-Hans">涂太厚、会掉毛的毛巾、紧身衣物。</span><span lang="en">Thick layers, towels that shed, tight clothing.</span></dd></div>
-            </dl>
-          </li>
+            </dl></details></li>
           <li style="--i:2">
             <p class="when mono"><span lang="zh-Hans">第 4–14 天</span><span lang="en">Days 4–14</span></p>
-            {{icon:peel}}<h3><span lang="zh-Hans">脱皮、发痒</span><span lang="en">It peels and itches</span></h3>
-            <dl>
+            {{icon:peel}}<details class="step"><summary><h3><span lang="zh-Hans">脱皮、发痒</span><span lang="en">It peels and itches</span></h3></summary><dl>
               <div><dt><span lang="zh-Hans">要做</span><span lang="en">Do</span></dt><dd><span lang="zh-Hans">薄薄保湿，让皮自己掉。</span><span lang="en">Moisturise lightly. Let the flakes fall on their own.</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span><span lang="en">Avoid</span></dt><dd><span lang="zh-Hans">抓、撕皮、游泳、泡水、晒太阳。</span><span lang="en">Scratching, picking, swimming, soaking, sun.</span></dd></div>
-            </dl>
-          </li>
+            </dl></details></li>
           <li style="--i:3">
             <p class="when mono"><span lang="zh-Hans">第 3–4 周</span><span lang="en">Weeks 3–4</span></p>
-            {{icon:healed}}<h3><span lang="zh-Hans">表面愈合</span><span lang="en">Healed on the surface</span></h3>
-            <dl>
+            {{icon:healed}}<details class="step"><summary><h3><span lang="zh-Hans">表面愈合</span><span lang="en">Healed on the surface</span></h3></summary><dl>
               <div><dt><span lang="zh-Hans">要做</span><span lang="en">Do</span></dt><dd><span lang="zh-Hans">继续保湿，愈合后出门防晒，拍一张愈合照。</span><span lang="en">Keep moisturising, sunscreen once healed, and take the healed photo.</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span><span lang="en">Avoid</span></dt><dd><span lang="zh-Hans">第 4 周之前就下定论。</span><span lang="en">Judging the result before week four.</span></dd></div>
-            </dl>
-          </li>
+            </dl></details></li>
         </ol>
         <figcaption>
           <span lang="zh-Hans">一般做法的示意，不是医疗建议。红肿加重、流脓、发烧，先找医生。</span>
@@ -406,16 +339,7 @@
         <p class="sec-no" aria-hidden="true">05</p>
         <h2><span lang="zh-Hans">八个值得先知道的词</span><span lang="en">Eight words worth knowing</span></h2>
       </div>
-      <dl class="glossary">
-        <div><dt>Flash</dt><dd><span lang="zh-Hans">现成图稿。师傅事先画好的图，照着纹，价钱通常固定。</span><span lang="en">A design the artist drew in advance. Usually a fixed price.</span></dd></div>
-        <div><dt>Custom</dt><dd><span lang="zh-Hans">定制。按你的想法从头设计，通常要订金或设计费。</span><span lang="en">Designed from your idea. Usually needs a deposit or a design fee.</span></dd></div>
-        <div><dt>Freehand</dt><dd><span lang="zh-Hans">手绘上稿。不用转印，直接在皮肤上画稿再纹。</span><span lang="en">Drawn straight onto the skin, without a stencil, then tattooed.</span></dd></div>
-        <div><dt>Session</dt><dd><span lang="zh-Hans">一次。坐下来纹一次的时间，大件要分好几次。</span><span lang="en">One sitting. Large pieces take several.</span></dd></div>
-        <div><dt>Touch-up</dt><dd><span lang="zh-Hans">补色。愈合后把掉色、断线的地方补上。</span><span lang="en">Redoing spots that lost ink or broke after healing.</span></dd></div>
-        <div><dt>Cover-up</dt><dd><span lang="zh-Hans">遮盖。用新图盖住旧纹身，比空白皮肤难，也更贵。</span><span lang="en">A new design over an old tattoo. Harder than blank skin, and it costs more.</span></dd></div>
-        <div><dt><span lang="zh-Hans">愈合照</span><span lang="en">Healed photo</span></dt><dd><span lang="zh-Hans">纹完至少四到六周后拍的，才看得出真实效果。</span><span lang="en">Taken at least four to six weeks later, when the real result shows.</span></dd></div>
-        <div><dt>Second skin</dt><dd><span lang="zh-Hans">保护膜。纹完贴的透明透气膜，几时拆听师傅的。</span><span lang="en">The clear breathable film put on afterwards. The artist says when it comes off.</span></dd></div>
-      </dl>
+      {{cards:words}}
     </section>
   </main>
 
