@@ -1,3 +1,4 @@
+import { iconFor } from './icons.mjs';
 // Shared page shell and small builders. Both languages are always written together.
 export const T = (zh, en) => `<span lang="zh-Hans">${zh}</span><span lang="en">${en}</span>`;
 export const P = (zh, en, cls = '') => `<p${cls ? ` class="${cls}"` : ''} lang="zh-Hans">${zh}</p>\n<p${cls ? ` class="${cls}"` : ''} lang="en">${en}</p>`;
@@ -30,7 +31,7 @@ export const checks = (rows) => `<ol class="standards reveal">${rows.map((r, i) 
         <li><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path pathLength="1" class="draw" style="--i:${i}" d="M7.5 13.5 L11.5 17.5 L19 9"/></svg><p><b>${T(r[0], r[1])}</b>${T(r[2], r[3])}</p></li>`).join('')}
       </ol>`;
 export const cards = (rows) => `<ul class="cards${rows.length === 4 ? ' is-4' : ''}">${rows.map((r, i) => `
-        <li class="reveal"><span class="mono muted">${String(i + 1).padStart(2, '0')}</span><h3>${T(r[0], r[1])}</h3><p>${T(r[2], r[3])}</p></li>`).join('')}
+        <li class="reveal">${iconFor(r[0]) || `<span class="mono muted">${String(i + 1).padStart(2, '0')}</span>`}<h3>${T(r[0], r[1])}</h3><p>${T(r[2], r[3])}</p></li>`).join('')}
       </ul>`;
 export const warns = (rows) => `<ul class="warns">${rows.map((r) => `<li><span>${T(r[0], r[1])}</span></li>`).join('')}</ul>`;
 export const panel = (zh, en, mark, rows) => `<div class="panel"><h3><span>${T(zh, en)}</span>${mark}</h3><ul>${rows.map((r) => `
@@ -39,7 +40,7 @@ export const faq = (rows) => `<div class="faq">${rows.map((r) => `
         <details><summary>${T(r[0], r[1])}</summary>${P(r[2], r[3])}</details>`).join('')}</div>`;
 // stations: [whenZh, whenEn, titleZh, titleEn, textZh, textEn]
 export const line = (rows, aria) => `<figure aria-label="${aria}"><ol class="care reveal" style="--n:${rows.length}">${rows.map((r, i) => `
-        <li style="--i:${i}"><p class="when mono">${T(r[0], r[1])}</p><h3>${T(r[2], r[3])}</h3><p class="care-text">${T(r[4], r[5])}</p></li>`).join('')}</ol></figure>`;
+        <li style="--i:${i}"><p class="when mono">${T(r[0], r[1])}</p>${iconFor(r[2])}<h3>${T(r[2], r[3])}</h3><p class="care-text">${T(r[4], r[5])}</p></li>`).join('')}</ol></figure>`;
 // bars: [zh, en, lo, hi, reported]
 export const bars = (rows, max, cap) => {
   const rm = (n) => n.toLocaleString('en-US');
@@ -47,6 +48,8 @@ export const bars = (rows, max, cap) => {
         <div class="bar-row"><p class="bar-label">${T(r[0], r[1])}<span class="tag${r[4] ? '' : ' est'}">${r[4] ? T('报道', 'Reported') : T('估算', 'Estimate')}</span></p><div class="bar-track"><span class="bar-fill${r[4] ? '' : ' est'}" style="--i:${i};left:${(r[2] / max * 100).toFixed(2)}%;width:${((r[3] - r[2]) / max * 100).toFixed(2)}%"></span></div><p class="bar-val">RM ${rm(r[2])} – ${rm(r[3])}</p></div>`).join('')}
       </div><figcaption>${T(cap[0], cap[1])}</figcaption></figure>`;
 };
+// a film drawn by assets/films.js: [what it shows, for screen readers], [caption]
+export const film = (kind, says, cap) => `<figure class="film"><div class="film-box" data-film="${kind}"></div><p class="sr">${T(says[0], says[1])}</p><figcaption>${T(cap[0], cap[1])}</figcaption></figure>`;
 export const btn = (href, zh, en, solid) => `<a class="btn${solid ? ' solid' : ''}" href="${href}">${T(zh, en)}</a>`;
 export const next = (...links) => `<p class="next">${links.join('\n      ')}</p>`;
 
@@ -107,6 +110,7 @@ ${body}
   </footer>
 </div>
 <script src="${root}assets/site.js"></script>
+<script src="${root}assets/films.js" defer></script>
 </body>
 </html>
 `;

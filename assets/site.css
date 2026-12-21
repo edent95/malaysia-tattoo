@@ -346,3 +346,73 @@ html[data-lang="en"] body{font-family:'Iowan Old Style',Georgia,'Times New Roman
 
 /* root page and 404: only shown when the redirect does not run */
 .choose{min-height:100vh;display:grid;align-content:center;gap:24px}
+
+/* ---- films drawn by code (assets/films.js) ---- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.film{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 10px}
+.film-box{grid-column:1/-1}
+.film>.film-pause{position:relative;inset:auto;margin-top:2px}
+.film-box{border:1px solid var(--ink);background:var(--card)}
+html:not(.js) .film-box{display:none}
+.film-on{position:relative;overflow:hidden}
+.film-on>svg{visibility:hidden;position:absolute;inset:0}
+.film-cv{display:block;position:absolute;inset:0;width:100%;height:100%}
+.film-sec{padding:clamp(28px,5vw,56px) 0}
+.film-sec h2{margin-bottom:22px}
+.film-sec .film,.film-in .film{max-width:860px;margin-inline:auto}
+.film-in{margin-top:clamp(28px,4vw,44px)}
+.live{position:relative}
+.live .spec .aging{visibility:hidden}
+.film-pause{position:absolute;right:8px;bottom:8px;z-index:2;width:44px;height:44px;border:0;background:none;color:#1b1815;font:11px/1 var(--mono);cursor:pointer;display:grid;place-items:center}
+.film-pause::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#f2ecdf;border:1px solid #1b1815;z-index:-1}
+.chip-pause{position:relative;width:44px;height:44px}.chip-pause .film-pause{right:0;bottom:0}
+.newband{position:relative;isolation:isolate;overflow:hidden}
+.ink-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* moving between pages: the new page spreads out like a drop of ink */
+@view-transition{navigation:auto}
+@keyframes ink-in{from{clip-path:circle(0 at 50% 0)}to{clip-path:circle(150vmax at 50% 0)}}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:ink-in .55s cubic-bezier(.5,0,.2,1);mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-new(root){animation:none}}
+@media print{.film-pause{display:none}}
+
+/* ---- icons drawn by code (scripts/icons.mjs) ---- */
+.ic{display:block;width:52px;height:52px;margin:2px 0 12px;overflow:visible}
+.ic path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic .ic-r path{stroke:var(--red);stroke-width:2.6}
+.ic .ic-r{transform-box:fill-box;transform-origin:center}
+.ic .draw{transition-duration:.7s}
+.care .ic{width:44px;height:44px;margin:4px 0 8px}
+.layers .ic{margin-top:0}
+.newband .ic .ic-r path{stroke:#e0604f}
+.newband li.has-ic{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:center}
+.newband li.has-ic .ic{grid-row:1/3;margin:0}.newband li.has-ic b{align-self:end}.newband li.has-ic>span{align-self:start}
+@media (prefers-color-scheme:dark){.newband .ic .ic-r path{stroke:#a62e22}}
+@keyframes ic-pulse{50%{transform:scale(1.22)}}
+@keyframes ic-spin{to{transform:rotate(90deg)}}
+@keyframes ic-swing{25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+@keyframes ic-fall{0%{transform:translateY(-3px)}55%{transform:translateY(5px);opacity:.2}56%{transform:translateY(-6px);opacity:0}}
+@keyframes ic-up{50%{transform:translateY(-5px)}}
+@keyframes ic-down{50%{transform:translateY(4px)}}
+@keyframes ic-tap{0%,40%,80%{transform:none}20%,60%{transform:translateY(-5px)}}
+@keyframes ic-dash{0%{transform:translateX(5px);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes ic-grow{0%{transform:scale(.5)}60%{transform:scale(1.12)}}
+@keyframes ic-rise{0%{transform:scaleY(.2)}60%{transform:scaleY(1.08)}}
+@keyframes ic-flip{50%{transform:scaleX(-1)}}
+@keyframes ic-nod{30%,70%{transform:translateY(3px)}50%{transform:none}}
+@keyframes ic-write{0%{clip-path:inset(-4px 100% -4px -4px)}70%,100%{clip-path:inset(-4px)}}
+@media (prefers-reduced-motion:no-preference){
+  .in .ic-pulse .ic-r,.in.ic-pulse .ic-r{animation:ic-pulse 1.3s ease-in-out 1.1s 3}
+  .in .ic-spin .ic-r,.in.ic-spin .ic-r{animation:ic-spin 1.3s ease-in-out 1.1s 3}
+  .in .ic-swing .ic-r,.in.ic-swing .ic-r{animation:ic-swing 1.3s ease-in-out 1.1s 3}
+  .in .ic-fall .ic-r,.in.ic-fall .ic-r{animation:ic-fall 1.3s ease-in-out 1.1s 3}
+  .in .ic-up .ic-r,.in.ic-up .ic-r{animation:ic-up 1.3s ease-in-out 1.1s 3}
+  .in .ic-down .ic-r,.in.ic-down .ic-r{animation:ic-down 1.3s ease-in-out 1.1s 3}
+  .in .ic-tap .ic-r,.in.ic-tap .ic-r{animation:ic-tap 1.3s ease-in-out 1.1s 3}
+  .in .ic-dash .ic-r,.in.ic-dash .ic-r{animation:ic-dash 1.3s ease-in-out 1.1s 3}
+  .in .ic-grow .ic-r,.in.ic-grow .ic-r{animation:ic-grow 1.3s ease-in-out 1.1s 3;transform-origin:left bottom}
+  .in .ic-rise .ic-r,.in.ic-rise .ic-r{animation:ic-rise 1.3s ease-in-out 1.1s 3;transform-origin:bottom}
+  .in .ic-flip .ic-r,.in.ic-flip .ic-r{animation:ic-flip 1.3s ease-in-out 1.1s 3}
+  .in .ic-nod .ic-r,.in.ic-nod .ic-r{animation:ic-nod 1.3s ease-in-out 1.1s 3}
+  .in .ic-write .ic-r,.in.ic-write .ic-r{animation:ic-write 1.3s ease-in-out 1.1s 3}
+}

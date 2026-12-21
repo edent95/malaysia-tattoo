@@ -73,7 +73,7 @@
       </div>
 
       <figure class="reveal">
-        <div class="cover">
+        <div class="cover" data-film="life">
           <svg viewBox="0 0 400 440" role="img" aria-label="Sample of a priced piece: forearm, 10 cm, fine-line floral, 2 hours, RM 450. Invented numbers.">
             <rect x="60" y="-70" width="176" height="600" rx="88" transform="rotate(-12 148 230)" class="c-skin"/>
             <g transform="translate(146 338) rotate(-12) scale(3.3)" class="c-ink" style="stroke-width:.62">
@@ -137,7 +137,7 @@
       </div>
     </section>
 
-    <section class="newband" id="new">
+    <section class="newband" id="new" data-ink>
       <div>
         <p class="kicker mono"><span lang="zh-Hans">给刚入门的纹身师</span></p>
         <h2><span lang="zh-Hans">手艺好，不该只靠 Insta 被看见。</span></h2>
@@ -146,9 +146,9 @@
         <p class="cta"><a class="btn solid" href="new-artists/"><span lang="zh-Hans">我是新人师傅</span></a><a class="btn" href="artists/sample/"><span lang="zh-Hans">看示例档案</span></a></p>
       </div>
       <ul>
-        <li><b><span lang="zh-Hans">一人一页</span></b><span lang="zh-Hans">作品、价钱、愈合照都在一个网址</span></li>
-        <li><b><span lang="zh-Hans">新人位轮流上首页</span></b><span lang="zh-Hans">每位时间一样长，不能花钱买</span></li>
-        <li><b><span lang="zh-Hans">件数放宽，安全不放宽</span></b><span lang="zh-Hans">3 件愈合作品就能申请，卫生照样现场查</span></li>
+        <li class="reveal has-ic"><svg class="ic ic-pulse" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M9 5h30v38h-30z"/><path pathLength="1" class="draw" style="--i:1" d="M15 31h18M15 37h12"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:2" d="M15 11h18v13h-18z"/></g></svg><b><span lang="zh-Hans">一人一页</span></b><span lang="zh-Hans">作品、价钱、愈合照都在一个网址</span></li>
+        <li class="reveal has-ic"><svg class="ic ic-spin" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M16 16h16v16h-16z"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:1" d="M40 20A17 17 0 0 0 10 14M10 6v8h8M8 28a17 17 0 0 0 30 6M38 42v-8h-8"/></g></svg><b><span lang="zh-Hans">新人位轮流上首页</span></b><span lang="zh-Hans">每位时间一样长，不能花钱买</span></li>
+        <li class="reveal has-ic"><svg class="ic ic-write" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M24 5l16 6v12c0 10-7 16-16 20C15 39 8 33 8 23V11z"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:1" d="M16 24l6 6 11-12"/></g></svg><b><span lang="zh-Hans">件数放宽，安全不放宽</span></b><span lang="zh-Hans">3 件愈合作品就能申请，卫生照样现场查</span></li>
       </ul>
     </section>
 
@@ -165,12 +165,13 @@
         <span class="mono muted"><span lang="zh-Hans">看每一类</span></span>
         <button type="button" class="chip" data-age="fresh" aria-pressed="true"><span lang="zh-Hans">刚纹好</span></button>
         <button type="button" class="chip" data-age="aged" aria-pressed="false"><span lang="zh-Hans">几年后</span></button>
+        <span class="chip-pause" data-pause></span>
       </div>
 
       <ol class="families">
         <li>
           <a class="family reveal" href="styles/fine-line/" style="--age-blur:.9px;--age-op:.5">
-            <div data-specimen="fine"></div>
+            <div data-specimen="fine" data-live></div>
             <div class="family-body">
               <div class="family-head"><span class="mono family-no">01</span><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div>
               <h3><span lang="zh-Hans">细线类</span></h3>
@@ -186,7 +187,7 @@
         </li>
         <li>
           <a class="family reveal" href="styles/black-and-grey/" style="--age-blur:.2px;--age-op:.9">
-            <div data-specimen="black"></div>
+            <div data-specimen="black" data-live></div>
             <div class="family-body">
               <div class="family-head"><span class="mono family-no">02</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
               <h3><span lang="zh-Hans">黑灰类</span></h3>
@@ -202,7 +203,7 @@
         </li>
         <li>
           <a class="family reveal" href="styles/oriental/" style="--age-blur:.2px;--age-op:.9">
-            <div data-specimen="oriental"></div>
+            <div data-specimen="oriental" data-live></div>
             <div class="family-body">
               <div class="family-head"><span class="mono family-no">03</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
               <h3><span lang="zh-Hans">东方类</span></h3>
@@ -218,7 +219,7 @@
         </li>
         <li>
           <a class="family reveal" href="styles/western-traditional/" style="--age-blur:.2px;--age-op:.9">
-            <div data-specimen="western"></div>
+            <div data-specimen="western" data-live></div>
             <div class="family-body">
               <div class="family-head"><span class="mono family-no">04</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
               <h3><span lang="zh-Hans">西式传统类</span></h3>
@@ -234,7 +235,7 @@
         </li>
         <li>
           <a class="family reveal" href="styles/colour/" style="--age-blur:.5px;--age-op:.7">
-            <div data-specimen="colour"></div>
+            <div data-specimen="colour" data-live></div>
             <div class="family-body">
               <div class="family-head"><span class="mono family-no">05</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></div>
               <h3><span lang="zh-Hans">彩色类</span></h3>
@@ -250,7 +251,7 @@
         </li>
         <li>
           <a class="family reveal" href="styles/handwork/" style="--age-blur:.5px;--age-op:.7">
-            <div data-specimen="hand"></div>
+            <div data-specimen="hand" data-live></div>
             <div class="family-body">
               <div class="family-head"><span class="mono family-no">06</span><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></div>
               <h3><span lang="zh-Hans">传统手工类</span></h3>
@@ -279,17 +280,17 @@
       </div>
 
       <div class="price-grid">
-        <ol class="layers">
+        <ol class="layers reveal">
           <li><div>
-            <h3><span lang="zh-Hans">每位师傅公开三个数</span></h3>
+            <svg class="ic ic-pulse" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M44 24a20 20 0 1 0 -40 0a20 20 0 1 0 40 0"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:1" d="M12 31V17h4.5a3.6 3.6 0 0 1 0 7.2H12M16.5 24.2L21 31M26 31V17l5 8 5-8v14"/></g></svg><h3><span lang="zh-Hans">每位师傅公开三个数</span></h3>
             <p><span lang="zh-Hans">最低消费、时薪或每次收费、订金规则。</span></p>
           </div></li>
           <li><div>
-            <h3><span lang="zh-Hans">作品带价钱</span></h3>
+            <svg class="ic ic-write" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M6 8h17l19 19-16 16L7 24z"/><path pathLength="1" class="draw" style="--i:1" d="M17 16a2.5 2.5 0 1 0 -5 0a2.5 2.5 0 1 0 5 0"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:2" d="M21 26l7 7M26 21l7 7"/></g></svg><h3><span lang="zh-Hans">作品带价钱</span></h3>
             <p><span lang="zh-Hans">每件作品标尺寸、部位、风格、花了几小时、收了多少。比任何价目表都直观。</span></p>
           </div></li>
           <li><div>
-            <h3><span lang="zh-Hans">全马参考范围</span></h3>
+            <svg class="ic ic-pulse" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M5 11l12-5 14 5 12-5v32l-12 5-14-5-12 5zM17 6v32M31 11v32"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:1" d="M28 21a4 4 0 1 0 -8 0a4 4 0 1 0 8 0"/></g></svg><h3><span lang="zh-Hans">全马参考范围</span></h3>
             <p><span lang="zh-Hans">由第二层的真实数据算出来，按尺寸、风格、城市显示。样本少就标明少。</span></p>
           </div></li>
         </ol>
@@ -345,7 +346,7 @@
         <ol class="care reveal">
           <li style="--i:0">
             <p class="when mono"><span lang="zh-Hans">当天</span></p>
-            <h3><span lang="zh-Hans">先盖着</span></h3>
+            <svg class="ic ic-pulse" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M9 27L27 9a8.5 8.5 0 0 1 12 12L21 39A8.5 8.5 0 0 1 9 27z"/><path pathLength="1" class="draw" style="--i:1" d="M15 21l12 12M21 15l12 12"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:2" d="M24 20v.1M20 24v.1M28 24v.1M24 28v.1"/></g></svg><h3><span lang="zh-Hans">先盖着</span></h3>
             <dl>
               <div><dt><span lang="zh-Hans">要做</span></dt><dd><span lang="zh-Hans">保护膜照师傅交代的时间留着。</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span></dt><dd><span lang="zh-Hans">用手摸、掀开来看。</span></dd></div>
@@ -353,7 +354,7 @@
           </li>
           <li style="--i:1">
             <p class="when mono"><span lang="zh-Hans">第 1–3 天</span></p>
-            <h3><span lang="zh-Hans">轻洗，薄涂</span></h3>
+            <svg class="ic ic-fall" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M8 14h20a6 6 0 0 1 6 6v3h-9v-2H8z"/><path pathLength="1" class="draw" style="--i:1" d="M16 14V7M10 7h12"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:2" d="M29.5 28c-3 5-4 6-4 8.5a4 4 0 0 0 8 0c0-2.5-1-3.5-4-8.5z"/></g></svg><h3><span lang="zh-Hans">轻洗，薄涂</span></h3>
             <dl>
               <div><dt><span lang="zh-Hans">要做</span></dt><dd><span lang="zh-Hans">温水加无香料的皂轻洗，拍干，薄涂师傅建议的护理膏。</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span></dt><dd><span lang="zh-Hans">涂太厚、会掉毛的毛巾、紧身衣物。</span></dd></div>
@@ -361,7 +362,7 @@
           </li>
           <li style="--i:2">
             <p class="when mono"><span lang="zh-Hans">第 4–14 天</span></p>
-            <h3><span lang="zh-Hans">脱皮、发痒</span></h3>
+            <svg class="ic ic-swing" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M6 16h22M6 16v24h36V28"/><path pathLength="1" class="draw" style="--i:1" d="M13 24h10M13 32h20"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:2" d="M28 16l14 12c-2-9-6-13-14-12zM28 16c5 3 5 7 14 12"/></g></svg><h3><span lang="zh-Hans">脱皮、发痒</span></h3>
             <dl>
               <div><dt><span lang="zh-Hans">要做</span></dt><dd><span lang="zh-Hans">薄薄保湿，让皮自己掉。</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span></dt><dd><span lang="zh-Hans">抓、撕皮、游泳、泡水、晒太阳。</span></dd></div>
@@ -369,7 +370,7 @@
           </li>
           <li style="--i:3">
             <p class="when mono"><span lang="zh-Hans">第 3–4 周</span></p>
-            <h3><span lang="zh-Hans">表面愈合</span></h3>
+            <svg class="ic ic-write" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" class="draw" style="--i:0" d="M24 5l16 6v12c0 10-7 16-16 20C15 39 8 33 8 23V11z"/><g class="ic-r"><path pathLength="1" class="draw" style="--i:1" d="M16 24l6 6 11-12"/></g></svg><h3><span lang="zh-Hans">表面愈合</span></h3>
             <dl>
               <div><dt><span lang="zh-Hans">要做</span></dt><dd><span lang="zh-Hans">继续保湿，愈合后出门防晒，拍一张愈合照。</span></dd></div>
               <div><dt><span lang="zh-Hans">别做</span></dt><dd><span lang="zh-Hans">第 4 周之前就下定论。</span></dd></div>
@@ -451,5 +452,6 @@
   </footer>
 </div>
 <script src="/assets/site.js"></script>
+<script src="/assets/films.js" defer></script>
 </body>
 </html>
