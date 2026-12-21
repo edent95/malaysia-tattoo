@@ -12,7 +12,7 @@
     if (typeof gtag !== 'function') return;
     /* contact = a tap towards an artist; used as the key event in GA4 */
     if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(link.href)) gtag('event', 'contact', { method: 'whatsapp', page_path: location.pathname });
-    else if (/^https:\/\/(www\.)?instagram\.com\//.test(link.href)) gtag('event', 'contact', { method: 'instagram', page_path: location.pathname });
+    else if (/^https:\/\/((www\.)?instagram\.com|ig\.me)\//.test(link.href)) gtag('event', 'contact', { method: 'instagram', page_path: location.pathname });
     else if (/^https:\/\/nick\.tattoo\//.test(link.href)) gtag('event', 'studio_click', { page_path: location.pathname });
   });
 
