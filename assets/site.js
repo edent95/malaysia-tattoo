@@ -1,25 +1,19 @@
-/* Malaysia Tattoo Guide — shared behaviour: language toggle, scroll reveals, count-up, style specimens.
+/* Malaysia Tattoo Guide — shared behaviour: contact clicks, scroll reveals, count-up, style specimens.
    No dependencies. Everything animates once when it scrolls into view; reduced motion shows the end state (CSS). */
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
 
-  /* ---- language ---- */
-  var KEY = 'mtg-lang';
-  function setLang(lang, save) {
-    root.dataset.lang = lang;
-    root.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-    var title = document.querySelector('meta[name="title-' + lang + '"]');
-    if (title) document.title = title.content;
-    if (save) try { localStorage.setItem(KEY, lang); } catch (e) {}
-  }
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var fromUrl = new URLSearchParams(location.search).get('lang');
-  setLang(fromUrl === 'en' || fromUrl === 'zh' ? fromUrl : saved || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en'), false);
+  /* ---- language: each language has its own URL; remember the choice for the root page ---- */
   document.addEventListener('click', function (event) {
-    var button = event.target.closest('[data-set]');
-    if (button) setLang(button.dataset.set, true);
+    var link = event.target.closest('a');
+    if (!link) return;
+    if (link.dataset.set) try { localStorage.setItem('mtg-lang', link.dataset.set); } catch (e) {}
+    if (typeof gtag !== 'function') return;
+    /* contact = a tap towards an artist; used as the key event in GA4 */
+    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(link.href)) gtag('event', 'contact', { method: 'whatsapp', page_path: location.pathname });
+    else if (/^https:\/\/(www\.)?instagram\.com\//.test(link.href)) gtag('event', 'contact', { method: 'instagram', page_path: location.pathname });
+    else if (/^https:\/\/nick\.tattoo\//.test(link.href)) gtag('event', 'studio_click', { page_path: location.pathname });
   });
 
   /* ---- style specimens, viewBox 144 × 89 ---- */

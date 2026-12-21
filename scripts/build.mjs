@@ -1,12 +1,14 @@
-// node scripts/build.mjs: writes every generated page and syncs the nav in the two hand-written ones.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// node scripts/build.mjs: writes /zh/ and /en/ (one language per page), the root page, sitemap.xml and robots.txt.
+// Source: this script, styles.mjs and the two bilingual hand-written pages in src/. Never edit zh/ or en/ by hand.
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { T, P, nav, sec, sub, note, dots, checks, cards, warns, panel, faq, line, bars, btn, next, page } from './lib.mjs';
 import { STYLES } from './styles.mjs';
+import { emit, finish } from './emit.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = (path, html) => { const f = join(ROOT, path, 'index.html'); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html.replace(/[ \t]+$/gm, '')); };
+const out = (path, html) => emit(path, html.replace(/[ 	]+$/gm, ''));
 const hero = (kz, ke, hz, he, sz, se, links = '') => `
     <section class="page-hero">
       <p class="kicker mono">${T(kz, ke)}</p>
@@ -57,7 +59,7 @@ STYLES.forEach((s, i) => {
       + `<aside class="rookie"><p class="mono">${T('可以找新人吗？', 'Would a newcomer do?')}</p>${P(...s.rookie)}<p class="mono"><a href="${root}new-artists/">${T('看新人通道怎么审 →', 'How newcomers are checked →')}</a></p></aside>`)
     + sec(5, '常被问到的', 'Often asked', null, faq(s.faq))
     + next(btn(`${root}#styles`, '← 全部六类', '← All six families'), btn(`${root}styles/${after.slug}/`, `下一类：${after.name[0]} →`, `Next: ${after.name[1]} →`));
-  out(`styles/${s.slug}`, page({ root, title: s.title, desc: `${s.stand[0]} ${s.stand[1]}`, body }));
+  out(`styles/${s.slug}`, page({ root, title: s.title, desc: s.stand, body }));
 });
 
 /* ---------- prices ---------- */
@@ -106,7 +108,7 @@ STYLES.forEach((s, i) => {
       ['价钱远低于同城其他店的最低消费，又说不出原因。', 'Far below other studios’ minimum, with no reason given.'], ['只有刚纹好的照片，要愈合照拿不出来。', 'Only fresh photos; no healed ones on request.'], ['针和墨杯不是当着你的面拆封。', 'Needles and ink cups are not unwrapped in front of you.'], ['订金和补色没有书面规则，还催你当天决定。', 'No written deposit or touch-up rule, and pressure to decide today.'], ['作品集和别人的图一模一样。', 'A portfolio identical to someone else’s pictures.'],
     ]))
     + next(btn(`${root}first-tattoo/`, '第一次纹身 →', 'Your first tattoo →', true), btn(`${root}new-artists/`, '新人师傅 →', 'New artists →'));
-  out('prices', page({ root, title: ['马来西亚纹身价钱：多少钱才合理', 'Tattoo prices in Malaysia'], desc: '马来西亚纹身大概多少钱：最低消费、时薪、5cm 和 10cm、半臂全臂，以及比价前要问的四件事。What a tattoo costs in Malaysia and what to ask first.', body }));
+  out('prices', page({ root, title: ['马来西亚纹身价钱：多少钱才合理', 'Tattoo prices in Malaysia: how much in RM'], desc: ['马来西亚纹身大概多少钱：最低消费、时薪、5cm 和 10cm、半臂全臂，以及比价前要问的四件事。', 'What a tattoo costs in Malaysia in ringgit: minimum charge, hourly rate, 5 cm and 10 cm pieces, half and full sleeves, and what to ask before you compare quotes.'], body }));
 }
 
 /* ---------- first tattoo ---------- */
@@ -154,7 +156,7 @@ Question: are design and touch-up included?</pre><button type="button" class="ch
       ['找工作会受影响吗？', 'Will it affect jobs?', '有些行业还是会在意。第一次可以选衣服遮得住的位置。', 'Some fields still mind. For a first piece, pick somewhere clothes can cover.'],
     ]))
     + next(btn(`${root}#styles`, '先认风格 →', 'Start with styles →', true), btn(`${root}aftercare/`, '纹后护理 →', 'Aftercare →'));
-  out('first-tattoo', page({ root, title: ['第一次纹身要知道的事', 'Your first tattoo'], desc: '第一次纹身的六步：选图、认风格、找师傅、问价钱、当天准备、纹后护理。附可以直接复制的询问讯息。Six steps to a first tattoo in Malaysia.', body }));
+  out('first-tattoo', page({ root, title: ['第一次纹身要知道的事', 'Your first tattoo in Malaysia: six steps'], desc: ['第一次纹身的六步：选图、认风格、找师傅、问价钱、当天准备、纹后护理。附可以直接复制的询问讯息。', 'Six steps to a first tattoo in Malaysia: design, style, artist, price, the day itself and aftercare. Includes a message you can copy and send.'], body }));
 }
 
 /* ---------- aftercare ---------- */
@@ -183,7 +185,7 @@ Question: are design and touch-up included?</pre><button type="button" class="ch
       ['结痂掉了一块颜色怎么办？', 'A scab took some colour with it?', '不要补抹什么。等满四周再看，需要就约补色。', 'Leave it alone. Look again after four weeks and book a touch-up if needed.'],
     ]))
     + next(btn(root, '← 回首页', '← Home'), btn(`${root}first-tattoo/`, '第一次纹身 →', 'Your first tattoo →'));
-  out('aftercare', page({ root, title: ['纹身护理：第几天该做什么', 'Tattoo aftercare, day by day'], desc: '纹身后四个星期怎么护理，哪些反应正常、哪些要看医生，以及马来西亚天气下要注意的流汗、太阳和下水。Tattoo aftercare day by day in Malaysian weather.', body }));
+  out('aftercare', page({ root, title: ['纹身护理：第几天该做什么', 'Tattoo aftercare, day by day'], desc: ['纹身后四个星期怎么护理，哪些反应正常、哪些要看医生，以及马来西亚天气下要注意的流汗、太阳和下水。', 'Four weeks of tattoo aftercare in Malaysian weather: what is normal, when to see a doctor, and how to handle sweat, sun and swimming.'], body }));
 }
 
 /* ---------- new artists ---------- */
@@ -263,7 +265,7 @@ Booking: link in bio</pre><button type="button" class="chip" data-copy-btn>${T('
       ['没有师傅带，自学的可以吗？', 'I am self-taught. Is that all right?', '可以谈。要有一家店愿意让你驻店，并确认你的卫生做法。', 'Possibly. A studio must host you and confirm how you handle hygiene.'],
     ]))
     + next(btn(`${root}artists/sample/`, '看档案示例 →', 'See the sample profile →', true), btn(`${root}#standards`, '完整七条标准 →', 'The full seven rules →'));
-  out('new-artists', page({ root, title: ['给新人纹身师：Insta 之外多一条路', 'For new tattoo artists: a second way in'], desc: '给刚入门、有手艺还没有名气的马来西亚纹身师：一人一页、按风格和地区被找到、不看粉丝数、不抽佣。For new tattoo artists in Malaysia.', body }));
+  out('new-artists', page({ root, title: ['给新人纹身师：Insta 之外多一条路', 'For new tattoo artists: a second way in'], desc: ['给刚入门、有手艺还没有名气的马来西亚纹身师：一人一页、按风格和地区被找到、不看粉丝数、不抽佣。', 'For new tattoo artists in Malaysia with skill but no following: a page of your own, found by style and area, no follower counts and no commission.'], body }));
 }
 
 /* ---------- sample profile (invented, noindex) ---------- */
@@ -303,13 +305,12 @@ Booking: link in bio</pre><button type="button" class="chip" data-copy-btn>${T('
       panel('适合', 'Good fit', dots(3), [['10cm 以内的植物', 'Botanicals under 10 cm', '最熟的题目', 'The subject I know best'], ['点刺小图', 'Small dotwork', '一次做得完', 'Done in one sitting']]),
       panel('现在不接', 'Not yet', dots(1), [['遮盖、人像', 'Cover-ups, portraits', '会介绍店里的师傅', 'I will refer you to the resident artist'], ['手指', 'Fingers', '容易掉，不想你花冤枉钱', 'It drops out, and I would rather not waste your money']])))
     + next(btn(`${root}new-artists/`, '← 新人通道', '← Newcomer track'), btn(`${root}#styles`, '看六类风格 →', 'Six style families →'));
-  out('artists/sample', page({ root, title: ['示例档案：师傅 A', 'Sample profile: Artist A'], desc: '示例档案，内容是编的。A sample profile with invented content.', noindex: true, body }));
+  out('artists/sample', page({ root, title: ['示例档案：师傅 A', 'Sample profile: Artist A'], desc: ['示例档案，内容是编的。', 'A sample profile with invented content.'], noindex: true, body }));
 }
 
-/* ---------- nav in the hand-written pages ---------- */
-for (const [f, root] of [['index.html', './'], ['styles/fine-line/index.html', '../../']]) {
-  const file = join(ROOT, f); const src = readFileSync(file, 'utf8');
-  const next = src.replace(/(<nav aria-label="Sections">)[\s\S]*?(<\/nav>)/, (_, a, b) => `${a}\n        ${nav(root)}\n      ${b}`);
-  writeFileSync(file, next);
+/* ---------- the two hand-written pages: sync the nav, then split like the rest ---------- */
+for (const [path, root] of [['', './'], ['styles/fine-line', '../../']]) {
+  const src = readFileSync(join(ROOT, 'src', path, 'index.html'), 'utf8');
+  out(path, src.replace(/(<nav aria-label="Sections">)[\s\S]*?(<\/nav>)/, (_, a, b) => `${a}\n        ${nav(root)}\n      ${b}`));
 }
-console.log('built');
+finish();
