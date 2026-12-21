@@ -3,3 +3,9 @@ exclude:
   - src
   - .worktree-preview.json
   - README.md
+  - log.md
+  - logs
+  - AGENTS.md
+  - CLAUDE.md
+  - package.json
+  - home.html

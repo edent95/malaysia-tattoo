@@ -55,6 +55,7 @@ export const emit = (path, html) => {
     const head = `<title>${title}</title>
 <meta name="description" content="${attr(desc)}">
 <link rel="canonical" href="${here}">
+<meta name="msvalidate.01" content="EFE62ECEA018947B29A9A559E0ED2C27">
 ${noindex ? '' : alternates(path)}<meta property="og:type" content="${path ? 'article' : 'website'}">
 <meta property="og:site_name" content="${L.site}">
 <meta property="og:locale" content="${L.locale}">
@@ -89,6 +90,7 @@ export const finish = () => {
 <title>Malaysia Tattoo Guide · 马来西亚纹身指南</title>
 <meta name="description" content="A tattoo guide for Malaysia in English and Chinese. 马来西亚纹身指南，中英双语。">
 <link rel="canonical" href="${origin}/">
+<meta name="msvalidate.01" content="EFE62ECEA018947B29A9A559E0ED2C27">
 ${alternates('')}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <script>${pick}</script>
