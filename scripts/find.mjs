@@ -10,8 +10,12 @@ const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 const ext = (u, label, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${u}" target="_blank" rel="noopener nofollow">${label}</a>`;
 const linkName = (u) => /instagram\.com/.test(u) ? 'Instagram' : T('官网', 'Website');
 
+// The page only carries the list; site.js draws the photo in the browser, so a picture that disappears elsewhere never becomes a broken image here.
+const shot = (a) => { const f = fam(a.styles[0]);
+  const work = (a.work ?? []).map((w) => ({ ...(w.ig ? { ig: w.ig } : { img: w.img, by: host(a.url) }), s: w.styles, zh: w.alt[0], en: w.alt[1], ...(w.flash ? { flash: 1 } : {}) }));
+  return `<div class="shot" data-want="${f.slug}" data-work="${JSON.stringify(work).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"><div class="in" data-specimen="${f.kind}"></div></div>`; };
 const card = (a, root) => `<li class="who" data-city="${a.city}" data-styles="${a.styles.join(' ')}">
-          <div class="who-art" aria-hidden="true">${FAM.map((f) => a.styles.includes(f.slug) ? `<span class="in" data-art="${f.slug}" data-specimen="${f.kind}"></span>` : '<span></span>').join('')}</div>
+          ${shot(a)}
           <div class="who-b">
             <h3>${a.page ? `<a href="${root}artists/${a.page}/">${a.name}</a>` : a.name}</h3>
             <p class="who-at mono">${T(city(a.city).short[0], city(a.city).short[1])}${a.area ? ` · ${a.area}` : ''}</p>
@@ -26,7 +30,10 @@ const UNCHECKED = `<p class="sample-bar">${T('整理自公开资料。我们还�
 const crumb = (root, last) => `<p class="crumb mono"><a href="${root}artists/">${T('找师傅', 'Find an artist')}</a> / ${last}</p>`;
 const head = (h, s) => `<section class="find-head"><h1 lang="zh-Hans">${h[0]}</h1><h1 lang="en">${h[1]}</h1>${P(s[0], s[1], 'standfirst')}</section>`;
 
-export const buildFind = (out) => {
+// These pages show real work, so the usual "drawings only" footer line would be wrong here.
+const FOOT = [['图是示意画，不是真实作品。', '作品照片来自各店官网和 Instagram，版权归原作者；要更正或拿掉，联络我们。'], ['The drawings are illustrations, not real tattoos.', 'Photos of work come from each studio’s site or Instagram and belong to their makers; ask us to correct or remove any.']];
+export const buildFind = (send) => {
+  const out = (path, html) => send(path, FOOT.reduce((h, [a, b]) => { if (!h.includes(a)) throw new Error('footer text changed'); return h.replace(a, b); }, html));
   /* ---------- style -> area -> artist ---------- */
   {
     const root = '../';

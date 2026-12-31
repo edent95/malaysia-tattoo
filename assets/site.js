@@ -93,6 +93,54 @@
   }
   document.querySelectorAll('[data-specimen]').forEach(function (el) { specimen(el, el.dataset.specimen); });
 
+  /* ---- real work on the cards: tap to see it large, then go to the original ---- */
+  var zhPage = root.dataset.lang === 'zh', viewer;
+  function make(tag, props, text) {
+    var n = document.createElement(tag);
+    for (var k in props || {}) n.setAttribute(k, props[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function media(w, big) {
+    if (w.ig) return make('iframe', { src: 'https://www.instagram.com/p/' + w.ig.split('/')[1] + '/embed/', loading: big ? 'eager' : 'lazy', scrolling: big ? 'auto' : 'no', title: zhPage ? w.zh : w.en, tabindex: big ? '0' : '-1' });
+    return make('img', { src: w.img, alt: zhPage ? w.zh : w.en, loading: big ? 'eager' : 'lazy', decoding: 'async' });
+  }
+  function view(w, from) {
+    if (!viewer) {
+      viewer = document.body.appendChild(make('dialog', { 'class': 'viewer' }));
+      viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.closest('[data-close]')) viewer.close(); });
+      viewer.addEventListener('close', function () { viewer.textContent = ''; });
+    }
+    viewer.textContent = '';
+    var bar = make('div', { 'class': 'viewer-b' });
+    bar.append(make('a', { 'class': 'btn', target: '_blank', rel: 'noopener nofollow', href: w.ig ? 'https://www.instagram.com/p/' + w.ig.split('/')[1] + '/' : from }, w.ig ? (zhPage ? '在 Instagram 打开' : 'Open on Instagram') : (zhPage ? '去官网看' : 'See it on their site')),
+      make('button', { type: 'button', 'class': 'btn solid', 'data-close': '', autofocus: '' }, zhPage ? '关闭' : 'Close'));
+    viewer.append(media(w, true), bar);
+    viewer.showModal();
+    viewer.querySelector('[data-close]').focus(); /* not the embed: it would swallow Esc */
+  }
+  function shoot(box, want) {
+    var list = JSON.parse(box.dataset.work), w = list.filter(function (x) { return x.s.indexOf(want) >= 0; })[0], other = !w && want;
+    w = w || list[0];
+    var key = w && (w.ig || w.img) + (other || '');
+    if (!w || box.dataset.now === key) return;
+    box.dataset.now = key;
+    var art = box.querySelector('[data-specimen]'), old = box.querySelector('.shot-m');
+    if (old) old.remove();
+    var name = zhPage ? w.zh : w.en, b = make('button', { type: 'button', 'class': 'shot-m' + (w.ig ? ' is-ig' : ''), 'aria-label': (zhPage ? '看大图：' : 'View: ') + name }), m = media(w);
+    m.addEventListener('error', function () { b.remove(); art.hidden = false; });
+    b.append(m, make('span', {}, (w.flash ? (zhPage ? '图稿 · ' : 'Design · ') : '') + (w.ig ? '@' + w.ig.split('/')[0] : w.by)));
+    if (other) b.append(make('em', {}, zhPage ? '其他风格的作品' : 'Work in another style'));
+    b.onclick = function () { var a = box.parentNode.querySelector('.who-go a'); view(w, a ? a.href : w.img); };
+    /* the drawing stays until the photo is really there, so a slow embed is never a white hole */
+    art.hidden = false;
+    m.addEventListener('load', function () { b.classList.add('in'); if (box.contains(b)) art.hidden = true; });
+    /* Instagram lays its embed out at 326px; scale that to the card so no strip is left over */
+    if (w.ig) { var fit = function () { if (box.clientWidth) b.style.setProperty('--k', box.clientWidth / 326); }; fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(b); }
+    box.append(b);
+  }
+  document.querySelectorAll('.shot').forEach(function (box) { if (!box.closest('[data-find]')) shoot(box, box.dataset.want); });
+
   /* ---- find an artist: style, then area. The choice lives in the address (#fine-line+penang) so it can be shared ---- */
   document.querySelectorAll('[data-find]').forEach(function (box) {
     var all = function (q) { return [].slice.call(box.querySelectorAll(q)); };
@@ -105,7 +153,8 @@
         var ok = (!style || c.dataset.styles.split(' ').indexOf(style) >= 0) && (!area || c.dataset.city === area);
         c.hidden = !ok; if (!ok) return;
         n++;
-        c.querySelectorAll('[data-tag],[data-art]').forEach(function (t) { t.classList.toggle('on', (t.dataset.tag || t.dataset.art) === style); });
+        shoot(c.querySelector('.shot'), style);
+        c.querySelectorAll('[data-tag]').forEach(function (t) { t.classList.toggle('on', t.dataset.tag === style); });
       });
       box.querySelector('[data-n]').textContent = n;
       box.querySelector('.find-none').hidden = n > 0;

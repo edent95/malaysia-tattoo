@@ -507,10 +507,19 @@ details.rookie>summary::after{margin-left:auto}details.rookie .ic{margin:0}detai
 .whos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
 .who{border:1px solid var(--ink);background:var(--card);display:flex;flex-direction:column;min-width:0}
 .who[hidden],.find-none[hidden],.chip[hidden]{display:none}
-.who-art{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--ink)}
-.who-art span{aspect-ratio:1;overflow:hidden;position:relative}.who-art span+span{border-left:1px solid var(--hair)}
-.who-art .spec{border:0;width:auto;height:100%;max-width:none;position:absolute;left:50%;transform:translateX(-50%)}
-.who-art .on{box-shadow:inset 0 0 0 3px var(--red)}.who-art .on .spec{z-index:-1}.who-art{isolation:isolate}
+.shot{position:relative;aspect-ratio:5/6;overflow:hidden;border-bottom:1px solid var(--ink);background:var(--paper-2)}
+.shot [data-specimen]{height:100%;display:grid;place-items:center;background:var(--skin)}.shot [hidden]{display:none}.shot .spec{border:0}
+.shot-m{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.shot-m img{width:100%;height:100%;object-fit:cover;display:block}
+.shot-m img,.shot-m iframe{opacity:0;transition:opacity .25s}.shot-m.in img,.shot-m.in iframe{opacity:1}
+.shot-m iframe{position:absolute;top:0;left:0;transform:scale(var(--k,1));transform-origin:0 0;width:326px;height:640px;border:0;pointer-events:none;background:#fff}
+.shot-m span,.shot-m em{position:absolute;left:0;bottom:0;max-width:100%;padding:4px 10px;background:rgba(14,14,14,.82);color:#fff;font:12px/1.5 var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot-m em{left:auto;right:0;top:0;bottom:auto;background:var(--red)}.shot-m.is-ig em{top:54px}
+.viewer{margin:auto;padding:0;border:0;background:var(--paper);color:var(--ink);width:min(94vw,520px);max-height:94vh}
+.viewer::backdrop{background:rgba(0,0,0,.82)}
+.viewer img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#111}
+.viewer iframe{display:block;width:100%;height:min(78vh,720px);border:0;background:#fff}
+.viewer-b{display:flex;justify-content:space-between;gap:10px;padding:12px}.viewer-b .btn{background:none;cursor:pointer}.viewer-b .btn.solid{background:var(--ink)}
 .who-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .who h3{font-size:21px;line-height:1.3;overflow-wrap:anywhere}
 .who-at{color:var(--muted);letter-spacing:.06em;text-transform:none;font-size:13px}
