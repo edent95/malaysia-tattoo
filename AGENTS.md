@@ -32,6 +32,7 @@ src/ + scripts/(中英成对写) ──node scripts/build.mjs──▶ zh/ en/ i
 | 其他页 | `scripts/build.mjs`;五类风格的内容在 `scripts/styles.mjs` |
 | 页面外壳、格子、人体图 | `scripts/lib.mjs` |
 | 拆语言、标题描述、结构化数据、sitemap | `scripts/emit.mjs` |
+| 找师傅名单(店、价钱、来源、作品照) | 资料在 `scripts/artists.mjs`,页面与风格小图标在 `scripts/find.mjs`,筛选与看大图在 `assets/site.js` |
 | 图标 | `scripts/icons.mjs` |
 | 动画 | `assets/films.js` |
 | 网址、GA4 编号、内容更新日 | `scripts/site.json` |
@@ -63,6 +64,9 @@ node /Users/MacBookPro/Developer/Project/personal-dashboard/scripts/wt.mjs previ
 - **不保证效果**:指南会带来多少客人、多久有流量,都不写成承诺。
 - 风格、护理、针的深浅、Iban 与神像的忌讳是按常识写的,**还没有给 Nick 或行内人核对**;核对过再把这一条拿掉。
 - 城市页要有至少 3 位真师傅才发,不做空壳页。
+- **师傅名单每家都要有公开来源**;没逐家查过七条的,页面上方保留「还没逐家查过」那一条,不标「已查过」。
+- **师傅的作品照不存进仓库**:店家官网的图直接引用,Instagram 用官方嵌入,都写出处。店家关了嵌入的就不用;要求拿掉的就从 `artists.mjs` 删。图稿要标 `flash: true`,不当成真作品。
+- 还有空格的师傅档案写 `draft`,不写 `page`:页面 `noindex`,名单不放入口。
 
 ## 4. 改完怎么自证
 
@@ -94,6 +98,9 @@ npm run build && npm run check
 | 截图里图标或格子是空的 | 动画滑到才触发,截图滚太快。放慢滚动再截 |
 | 本机看不到 GA4 有数据 | 只有网址是 `malaysia.nick.tattoo` 才上报,预览故意不算 |
 | 改了 `src/` 的标题结构,格子没变成格子 | 旧标记由 `build.mjs` 的 `tidy` 用正则改写,结构不同就认不出。看 build 后的页面 |
+| 名单里 Instagram 那格露出顶栏、白边或「View more」 | `artists.mjs` 的 `h` 不对。`h` 是帖子图片在 326px 宽时的高度,要量过再填 |
+| 名单里某格写着 Instagram「链接失效」 | 店家删了帖子或关了嵌入,脚本侦测不到,换一个帖子 |
+| 模拟手机截图里 Instagram 图只有半边 | Chrome 模拟高清屏的假象,用 WebKit 截才准 |
 | PR 检查说产物不是最新 | 忘了跑 build,或只提交了源头 |
 
 ## 7. 还没做的

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>給 Nick 的 25 題</title>
+<title>給 Nick 的 28 題</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -108,6 +108,11 @@ footer{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var
       { must: 1, q: '有沒有認識手藝好、但沒名氣的新人？', hint: '寫之前先問過對方。', one: ['有', '暫時沒有'], f: [['名字和 Insta', '', 1]] },
       { q: '願不願意幫忙看新人的作品，決定收不收？', one: ['願意', '偶爾可以', '不方便'] },
       { q: '有沒有認識的師傅，願意講真實價錢？', hint: '可以不寫名字。', one: ['有', '沒有'], f: [['怎麼聯絡，或他們的價錢', '', 1]] }
+    ]],
+    ['你在指南上的那一頁', [
+      { must: 1, q: '你做哪幾類？', hint: '客人會先選風格，再看到你。可以選多個。', many: ['細線', '黑灰（點刺、幾何、寫實）', '東方（日式、神像、書法、Brushwork）', '西式傳統（Old school）', '彩色', '手工（Hand-poke、Iban、Sak Yant）'] },
+      { must: 1, q: '你的工作室名、地區、Insta，可以放進「找師傅」名單嗎？', hint: '只放你官網已經公開的資料，隨時可以叫我們拿掉。', one: ['可以', '先給我看過才放', '不要放'] },
+      { q: '挑 5 件作品，寫尺寸和價錢', hint: '照片另外用 WhatsApp 傳就好。這是客人最想看的。', f: [['1', '例：小花，8cm，前臂，RM 400'], ['2', ''], ['3', ''], ['4', ''], ['5', '']] }
     ]]
   ];
   var QS = [];
@@ -133,7 +138,7 @@ footer{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var
   function done(q) { var a = A[q.n]; return !!text(q) && !(q.ask && a.c[0] === q.ask && !(a.t[0] || '').trim()); }  /* ask: this choice also needs the first field */
   function left() { return QS.filter(function (q) { return q.must && !done(q); }); }
   function message() {
-    var out = ['給 Nick 的 25 題', '答了 ' + QS.filter(text).length + ' 題'];
+    var out = ['給 Nick 的 28 題', '答了 ' + QS.filter(text).length + ' 題'];
     GROUPS.forEach(function (g) {
       var rows = g[1].filter(text);
       if (rows.length) out.push('\n*' + g[0] + '*');
@@ -153,9 +158,9 @@ footer{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var
   }
   function intro(main) {
     var d = el('div', { 'class': 'intro' }), started = QS.some(text);
-    d.append(el('h1', {}, '給 Nick 的 25 題'),
+    d.append(el('h1', {}, '給 Nick 的 28 題'),
       el('p', {}, '你的答案會用在兩個地方：讓客人在 Google 找到你，和馬來西亞紋身指南的內容。'),
-      el('p', {}, '必答的有 10 題，其他可以跳過。想到什麼寫什麼，中文英文都可以。'),
+      el('p', {}, '必答的有 12 題，其他可以跳過。想到什麼寫什麼，中文英文都可以。'),
       el('p', {}, '答案會自動存在這支手機，中途關掉再打開，可以接著填。填完由你自己用 WhatsApp 傳出去，網站不會收到。'));
     var s = el('div', { 'class': 'send' }), b = el('button', { type: 'button', 'class': 'btn solid' }, started ? '接著填' : '開始');
     b.onclick = function () { var k = QS.findIndex(function (q) { return !text(q); }); show(started ? (k < 0 ? QS.length : k) : 0); };

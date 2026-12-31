@@ -4,6 +4,7 @@ export const T = (zh, en) => `<span lang="zh-Hans">${zh}</span><span lang="en">$
 export const P = (zh, en, cls = '') => `<p${cls ? ` class="${cls}"` : ''} lang="zh-Hans">${zh}</p>\n<p${cls ? ` class="${cls}"` : ''} lang="en">${en}</p>`;
 
 export const nav = (root) => [
+  ['artists/', '找师傅', 'Find an artist'],
   ['new-artists/', '新人师傅', 'New artists'],
   ['#styles', '风格', 'Styles'],
   ['prices/', '价钱', 'Prices'],

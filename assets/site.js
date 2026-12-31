@@ -85,10 +85,108 @@
       }).join('') + '</g>';
     }
   };
-  document.querySelectorAll('[data-specimen]').forEach(function (el, n) {
-    var kind = el.dataset.specimen, clip = 'spec-clip-' + n;
+  var drawn = 0;
+  function specimen(el, kind) {
+    var clip = 'spec-clip-' + drawn++;
     el.innerHTML = '<svg viewBox="0 0 144 89" class="spec" aria-hidden="true"><defs><clipPath id="' + clip + '"><rect width="144" height="89"/></clipPath></defs>' +
       '<rect width="144" height="89" class="skin"/><g class="aging">' + INK[kind](clip) + '</g></svg>';
+  }
+  document.querySelectorAll('[data-specimen]').forEach(function (el) { specimen(el, el.dataset.specimen); });
+
+  /* ---- real work on the cards: tap to see it large, then go to the original ---- */
+  var zhPage = root.dataset.lang === 'zh', viewer;
+  function make(tag, props, text) {
+    var n = document.createElement(tag);
+    for (var k in props || {}) n.setAttribute(k, props[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function media(w, big) {
+    if (w.ig) return make('iframe', { src: 'https://www.instagram.com/p/' + w.ig.split('/')[1] + '/embed/', loading: big ? 'eager' : 'lazy', scrolling: big ? 'auto' : 'no', title: zhPage ? w.zh : w.en, tabindex: big ? '0' : '-1' });
+    return make('img', { src: w.img, alt: zhPage ? w.zh : w.en, loading: big ? 'eager' : 'lazy', decoding: 'async' });
+  }
+  function view(w, from) {
+    if (!viewer) {
+      viewer = document.body.appendChild(make('dialog', { 'class': 'viewer' }));
+      viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.closest('[data-close]')) viewer.close(); });
+      viewer.addEventListener('close', function () { viewer.textContent = ''; });
+    }
+    viewer.textContent = '';
+    var bar = make('div', { 'class': 'viewer-b' });
+    bar.append(make('a', { 'class': 'btn', target: '_blank', rel: 'noopener nofollow', href: w.ig ? 'https://www.instagram.com/p/' + w.ig.split('/')[1] + '/' : from }, w.ig ? (zhPage ? '在 Instagram 打开' : 'Open on Instagram') : (zhPage ? '去官网看' : 'See it on their site')),
+      make('button', { type: 'button', 'class': 'btn solid', 'data-close': '', autofocus: '' }, zhPage ? '关闭' : 'Close'));
+    viewer.append(media(w, true), bar);
+    viewer.showModal();
+    viewer.querySelector('[data-close]').focus(); /* not the embed: it would swallow Esc */
+  }
+  function shoot(box, want) {
+    var list = JSON.parse(box.dataset.work), w = list.filter(function (x) { return x.s.indexOf(want) >= 0; })[0], other = !w && want;
+    w = w || list[0];
+    var key = w && (w.ig || w.img) + (other || '');
+    if (!w || box.dataset.now === key) return;
+    box.dataset.now = key;
+    var art = box.querySelector('[data-specimen]'), old = box.querySelector('.shot-m');
+    if (old) old.remove();
+    var name = zhPage ? w.zh : w.en, b = make('button', { type: 'button', 'class': 'shot-m' + (w.ig ? ' is-ig' : ''), 'aria-label': (zhPage ? '看大图：' : 'View: ') + name }), m = media(w);
+    m.addEventListener('error', function () { b.remove(); art.hidden = false; });
+    b.append(m, make('span', {}, (w.flash ? (zhPage ? '图稿 · ' : 'Design · ') : '') + (w.ig ? '@' + w.ig.split('/')[0] : w.by)));
+    if (other) b.append(make('em', {}, zhPage ? '其他风格的作品' : 'Work in another style'));
+    b.onclick = function () { var a = box.parentNode.querySelector('.who-go a'); view(w, a ? a.href : w.img); };
+    /* the drawing stays until the photo is really there, so a slow embed is never a white hole */
+    art.hidden = false;
+    m.addEventListener('load', function () { b.classList.add('in'); if (box.contains(b)) art.hidden = true; });
+    /* Instagram lays its embed out at 326px with a 54px bar on top; fill the card with the photo alone */
+    if (w.ig) { var fit = function () { var W = box.clientWidth, H = box.clientHeight, k = Math.max(W / 326, H / w.h); if (W) m.style.transform = 'translate(' + (W - 326 * k) / 2 + 'px,' + ((H - w.h * k) / 2 - 54 * k) + 'px) scale(' + k + ')'; }; fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(b); }
+    box.append(b);
+  }
+  document.querySelectorAll('.shot').forEach(function (box) { if (!box.closest('[data-find]')) shoot(box, box.dataset.want); });
+
+  /* ---- find an artist: style, then area. The choice lives in the address (#fine-line+penang) so it can be shared ---- */
+  document.querySelectorAll('[data-find]').forEach(function (box) {
+    var all = function (q) { return [].slice.call(box.querySelectorAll(q)); };
+    var styles = all('[data-style]'), areas = all('[data-area]'), cards = all('.who'), style = '', area = '';
+    function show(save) {
+      var n = 0;
+      styles.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.style === style)); });
+      areas.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.area === area)); });
+      cards.forEach(function (c) {
+        var ok = (!style || c.dataset.styles.split(' ').indexOf(style) >= 0) && (!area || c.dataset.city === area);
+        c.hidden = !ok; if (!ok) return;
+        n++;
+        shoot(c.querySelector('.shot'), style);
+        c.querySelectorAll('[data-tag]').forEach(function (t) { var on = t.dataset.tag === style; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      });
+      box.querySelector('[data-n]').textContent = n;
+      box.querySelector('.find-none').hidden = n > 0;
+      box.querySelector('[data-clear]').hidden = !style && !area;
+      if (save) history.replaceState(null, '', location.pathname + (style || area ? '#' + style + (area ? '+' + area : '') : ''));
+    }
+    function read() {
+      var p = location.hash.slice(1).split('+');
+      style = styles.some(function (b) { return b.dataset.style === p[0]; }) ? p[0] : '';
+      area = areas.some(function (b) { return b.dataset.area === p[1]; }) ? p[1] || '' : '';
+      show(false);
+    }
+    box.addEventListener('click', function (e) {
+      var tag = e.target.closest('a[data-tag]');
+      if (tag) { /* a tag on a card filters like the big buttons, keeping the area; tap the red one again to undo */
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        style = tag.dataset.tag === style ? '' : tag.dataset.tag;
+        show(true);
+        box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.style) style = b.dataset.style === style ? '' : b.dataset.style;
+      else if (b.dataset.area != null) area = b.dataset.area;
+      else if (b.dataset.clear != null) style = area = '';
+      else if (b.dataset.any != null) area = '';
+      else return;
+      show(true);
+    });
+    addEventListener('hashchange', read);
+    read();
   });
 
   /* ---- fresh / years later ---- */
