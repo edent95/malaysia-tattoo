@@ -3,7 +3,7 @@ project: malaysia-tattoo
 title: 马来西亚纹身指南
 status: in-progress
 version: 1.0.0
-updated: 2026-12-22
+updated: 2026-12-31
 progress: 55
 priority: medium
 tags: [static-site, github-pages, tattoo, seo, bilingual]
@@ -13,7 +13,7 @@ links:
   repo: https://github.com/edent95/malaysia-tattoo
 milestones:
   - { name: "用 Nick 问卷的答案换掉估算价钱,请他核对风格、护理、文化忌讳", done: false }
-  - { name: "价钱页与城市页(每城至少 3 位真师傅才发)", done: false }
+  - { name: "价钱页与城市页(每城至少 3 位真师傅才发)", done: true }
   - { name: "开放新人师傅申请与名录", done: false }
   - { name: "马来文 /ms/", done: false }
 ---

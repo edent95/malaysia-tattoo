@@ -2,6 +2,7 @@
 // checked: true only after all seven rules were checked. Until then the card says "public info, not checked".
 // work: real pieces, never copied into this repo. img = the studio's own site, shown from there; ig = account/post, shown with Instagram's own embed; h = height of its photo when 326px wide, so the card can crop to the photo alone.
 // A post that Instagram will not embed means the owner turned embedding off: do not use it. styles on a piece are our own reading of the picture.
+// draft = a profile page that still has blanks: published with noindex so it can be sent to the artist, not linked from the lists. Rename to page once it is filled in.
 // styles use the family slugs: the card lights one small drawing for each. price: [zh, en] exactly as published, or null.
 export const CITIES = [
   { slug: 'kuala-lumpur', name: ['吉隆坡与巴生谷', 'Kuala Lumpur & Klang Valley'], short: ['吉隆坡', 'KL'] },
@@ -11,7 +12,7 @@ export const READ = '2026-12-31';
 const TM = 'https://tattoomalaysia.com/tattoo-shops-malaysia/', DV = 'https://my.dailyvanity.com/beauty-reviews/tattoo-price-malaysia/', SAYS = 'https://says.com/my/lifestyle/tattoo-parlours-klang-valley', BURO = 'https://www.buro247.my/beauty/buro-loves/fine-line-tattoos-in-kl.html';
 const ig = (n) => `https://www.instagram.com/${n}/`;
 export const ARTISTS = [
-  { name: 'Nick Tattoo Studio', city: 'kuala-lumpur', area: 'Pandan Perdana', styles: ['fine-line', 'oriental'], says: ['细线、花卉、Brushwork、Freehand', 'Fine line, floral, brushwork, freehand'], url: 'https://nick.tattoo/', price: null, src: ['https://nick.tattoo/'], page: 'nick',
+  { name: 'Nick Tattoo Studio', city: 'kuala-lumpur', area: 'Pandan Perdana', styles: ['fine-line', 'oriental'], says: ['细线、花卉、Brushwork、Freehand', 'Fine line, floral, brushwork, freehand'], url: 'https://nick.tattoo/', price: null, src: ['https://nick.tattoo/'], draft: 'nick',
     work: [{ img: 'https://nick.tattoo/assets/work/peony-leg.jpg', styles: ['fine-line'], alt: ['牡丹，腿', 'Peonies, leg'] },
       { img: 'https://nick.tattoo/assets/work/brush-arm.jpg', styles: ['oriental'], alt: ['抽象笔触，手臂', 'Abstract brushwork, arm'] }] },
   { name: 'Yang Lee Tattoo', city: 'kuala-lumpur', area: 'SS2, Petaling Jaya', styles: ['oriental', 'western-traditional', 'black-and-grey', 'colour', 'fine-line'], says: ['日式、Old school、黑灰、全彩、细线', 'Japanese, old school, black and grey, full colour, fine line'], url: 'https://www.yangleetattoo.com/', price: ['Flash RM 888 – 1,688', 'Flash RM 888 – 1,688'], src: ['https://www.yangleetattoo.com/'],
