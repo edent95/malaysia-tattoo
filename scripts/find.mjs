@@ -30,7 +30,7 @@ const card = (a, root) => `<li class="who" data-city="${a.city}" data-styles="${
           <div class="who-b">
             <h3>${a.page ? `<a href="${root}artists/${a.page}/">${a.name}</a>` : a.name}</h3>
             <p class="who-at mono">${T(city(a.city).short[0], city(a.city).short[1])}${a.area ? ` · ${a.area}` : ''}</p>
-            <p class="who-tags">${a.styles.map((s) => `<span class="tag" data-tag="${s}">${mark(s)}${T(...fam(s).name)}</span>`).join('')}</p>
+            <p class="who-tags">${a.styles.map((s) => `<a class="tag" href="#${s}" data-tag="${s}">${mark(s)}${T(...fam(s).name)}</a>`).join('')}</p>
             <p class="who-rm">${a.price ? T(...a.price) : `<span class="muted">${T('没查到公开价钱', 'No public price found')}</span>`}</p>
             <p class="who-go">${a.url ? ext(a.url, linkName(a.url), 'btn solid') : ''}${a.page ? btn(`${root}artists/${a.page}/`, '看档案', 'Profile') : ''}</p>
             <details class="fold"><summary>${T('来源', 'Sources')}</summary><p>${T(...a.says)}</p><p>${a.src.map((u) => ext(u, host(u))).join(' · ')}<br>${T(`${READ} 读取${a.dated ? `，资料日期 ${a.dated}` : ''}`, `Read ${READ}${a.dated ? `; source dated ${a.dated}` : ''}`)}</p></details>
@@ -92,7 +92,7 @@ export const buildFind = (send) => {
         <p class="kicker mono">${T('吉隆坡 · Pandan Perdana', 'Kuala Lumpur · Pandan Perdana')}</p>
         <h1>Nick Tattoo Studio</h1>
         ${P('细线、花卉与 Brushwork，也做 Freehand。私人工作室，先预约。', 'Fine line, floral and brushwork, also freehand. Private studio, by appointment.', 'standfirst')}
-        <p class="who-tags"><a class="tag" href="${root}styles/fine-line/">${mark('fine-line')}${T('细线类', 'Fine line')}</a><a class="tag" href="${root}styles/oriental/">${mark('oriental')}${T('东方类', 'Oriental')}</a>${ask(26, '还有别的？', 'Any other?')}</p>
+        <p class="who-tags"><a class="tag" href="${root}artists/#fine-line">${mark('fine-line')}${T('细线类', 'Fine line')}</a><a class="tag" href="${root}artists/#oriental">${mark('oriental')}${T('东方类', 'Oriental')}</a>${ask(26, '还有别的？', 'Any other?')}</p>
         <p class="cta"><a class="btn solid" href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener">Instagram</a>${ask(3, 'WhatsApp？', 'WhatsApp?')}</p>
       </div>
       <dl class="nums">

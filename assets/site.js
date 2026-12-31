@@ -154,7 +154,7 @@
         c.hidden = !ok; if (!ok) return;
         n++;
         shoot(c.querySelector('.shot'), style);
-        c.querySelectorAll('[data-tag]').forEach(function (t) { t.classList.toggle('on', t.dataset.tag === style); });
+        c.querySelectorAll('[data-tag]').forEach(function (t) { var on = t.dataset.tag === style; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
       });
       box.querySelector('[data-n]').textContent = n;
       box.querySelector('.find-none').hidden = n > 0;
@@ -168,6 +168,15 @@
       show(false);
     }
     box.addEventListener('click', function (e) {
+      var tag = e.target.closest('a[data-tag]');
+      if (tag) { /* a tag on a card filters like the big buttons, keeping the area; tap the red one again to undo */
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        style = tag.dataset.tag === style ? '' : tag.dataset.tag;
+        show(true);
+        box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.style) style = b.dataset.style === style ? '' : b.dataset.style;
       else if (b.dataset.area != null) area = b.dataset.area;
