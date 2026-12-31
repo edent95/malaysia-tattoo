@@ -85,10 +85,50 @@
       }).join('') + '</g>';
     }
   };
-  document.querySelectorAll('[data-specimen]').forEach(function (el, n) {
-    var kind = el.dataset.specimen, clip = 'spec-clip-' + n;
+  var drawn = 0;
+  function specimen(el, kind) {
+    var clip = 'spec-clip-' + drawn++;
     el.innerHTML = '<svg viewBox="0 0 144 89" class="spec" aria-hidden="true"><defs><clipPath id="' + clip + '"><rect width="144" height="89"/></clipPath></defs>' +
       '<rect width="144" height="89" class="skin"/><g class="aging">' + INK[kind](clip) + '</g></svg>';
+  }
+  document.querySelectorAll('[data-specimen]').forEach(function (el) { specimen(el, el.dataset.specimen); });
+
+  /* ---- find an artist: style, then area. The choice lives in the address (#fine-line+penang) so it can be shared ---- */
+  document.querySelectorAll('[data-find]').forEach(function (box) {
+    var all = function (q) { return [].slice.call(box.querySelectorAll(q)); };
+    var styles = all('[data-style]'), areas = all('[data-area]'), cards = all('.who'), style = '', area = '';
+    function show(save) {
+      var n = 0;
+      styles.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.style === style)); });
+      areas.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.area === area)); });
+      cards.forEach(function (c) {
+        var ok = (!style || c.dataset.styles.split(' ').indexOf(style) >= 0) && (!area || c.dataset.city === area);
+        c.hidden = !ok; if (!ok) return;
+        n++;
+        c.querySelectorAll('[data-tag],[data-art]').forEach(function (t) { t.classList.toggle('on', (t.dataset.tag || t.dataset.art) === style); });
+      });
+      box.querySelector('[data-n]').textContent = n;
+      box.querySelector('.find-none').hidden = n > 0;
+      box.querySelector('[data-clear]').hidden = !style && !area;
+      if (save) history.replaceState(null, '', location.pathname + (style || area ? '#' + style + (area ? '+' + area : '') : ''));
+    }
+    function read() {
+      var p = location.hash.slice(1).split('+');
+      style = styles.some(function (b) { return b.dataset.style === p[0]; }) ? p[0] : '';
+      area = areas.some(function (b) { return b.dataset.area === p[1]; }) ? p[1] || '' : '';
+      show(false);
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.style) style = b.dataset.style === style ? '' : b.dataset.style;
+      else if (b.dataset.area != null) area = b.dataset.area;
+      else if (b.dataset.clear != null) style = area = '';
+      else if (b.dataset.any != null) area = '';
+      else return;
+      show(true);
+    });
+    addEventListener('hashchange', read);
+    read();
   });
 
   /* ---- fresh / years later ---- */

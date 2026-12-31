@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { T, P, nav, sec, sub, note, dots, checks, cards, warns, panel, faq, line, bars, btn, next, page, film, fold, bodymap } from './lib.mjs';
+import { buildFind } from './find.mjs';
 import { icon } from './icons.mjs';
 import { STYLES } from './styles.mjs';
 import { emit, finish } from './emit.mjs';
@@ -70,7 +71,7 @@ STYLES.forEach((s, i) => {
     + sec(4, '挑师傅，看这四样', 'Four things to check in an artist', null, checks(s.checks)
       + `<details class="rookie"><summary>${icon('sprout')}${T('可以找新人吗？', 'Would a newcomer do?')}</summary>${P(...s.rookie)}<p class="mono"><a href="${root}new-artists/">${T('看新人通道怎么审 →', 'How newcomers are checked →')}</a></p></details>`)
     + sec(5, '常被问到的', 'Often asked', null, faq(s.faq))
-    + next(btn(`${root}#styles`, '← 全部六类', '← All six families'), btn(`${root}styles/${after.slug}/`, `下一类：${after.name[0]} →`, `Next: ${after.name[1]} →`));
+    + next(btn(`${root}artists/#${s.slug}`, '找会做这一类的师傅 →', 'Find an artist for this →', true), btn(`${root}#styles`, '← 全部六类', '← All six families'), btn(`${root}styles/${after.slug}/`, `下一类：${after.name[0]} →`, `Next: ${after.name[1]} →`));
   out(`styles/${s.slug}`, page({ root, title: s.title, desc: s.stand, body }));
 });
 
@@ -352,4 +353,5 @@ for (const [path, root] of [['', './'], ['styles/fine-line', '../../']]) {
   const src = readFileSync(join(ROOT, 'src', path, 'index.html'), 'utf8');
   out(path, src.replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n)).replace('{{warns}}', () => warns()).replace(/\{\{cards:(\w+)\}\}/g, (_, n) => cards(HOME[n])).replace('{{bodymap}}', () => bodymap(FINE.good, FINE.bad)).replace(/(<nav aria-label="Sections">)[\s\S]*?(<\/nav>)/, (_, a, b) => `${a}\n        ${nav(root)}\n      ${b}`));
 }
+buildFind(out);
 finish();
