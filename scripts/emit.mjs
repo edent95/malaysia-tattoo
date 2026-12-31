@@ -93,6 +93,7 @@ export const finish = () => {
 <meta name="msvalidate.01" content="EFE62ECEA018947B29A9A559E0ED2C27">
 ${alternates('')}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', name: LANGS.en.site, alternateName: LANGS.zh.site, url: `${origin}/`, inLanguage: Object.values(LANGS).map((L) => L.tag), publisher: { '@type': 'Organization', name: LANGS.en.site, url: `${origin}/` } }] })}</script>
 <script>${pick}</script>
 </head>
 <body>
