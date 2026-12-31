@@ -5,6 +5,17 @@ import { T, P, sec, note, btn, next, page } from './lib.mjs';
 
 const FAM = [{ slug: 'fine-line', kind: 'fine', name: ['细线类', 'Fine line'] }, ...STYLES.map((s) => ({ slug: s.slug, kind: s.kind, name: s.name }))];
 const fam = (slug) => FAM.find((f) => f.slug === slug) ?? (() => { throw new Error(`unknown style ${slug}`); })();
+// One small mark per style, the same idea as its big drawing: flower, shaded ball, waves, heart, three inks, dots.
+const dot = (x, y) => `<circle class="f" cx="${x}" cy="${y}" r="1.7"/>`;
+const MARK = {
+  'fine-line': '<g stroke-width="1.2"><circle cx="12.0" cy="3.6" r="2.9"/><circle cx="15.8" cy="6.4" r="2.9"/><circle cx="14.4" cy="10.8" r="2.9"/><circle cx="9.6" cy="10.8" r="2.9"/><circle cx="8.2" cy="6.4" r="2.9"/><path d="M12 14v9M12 21c4 0 6-2 6-5-4 0-6 2-6 5"/></g>',
+  'black-and-grey': '<circle cx="12" cy="12" r="9"/><path class="f" d="M12 3a9 9 0 0 1 0 18z"/>',
+  oriental: '<circle class="r" cx="16.500" cy="6.500" r="3.500"/><path d="M2 21a5 5 0 0 1 10 0 5 5 0 0 1 10 0M4.500 21a2.500 2.500 0 0 1 5 0M14.500 21a2.500 2.500 0 0 1 5 0M7 16a5 5 0 0 1 10 0"/>',
+  'western-traditional': '<path class="r" d="M12 21C3 14 2 10 4 6.500 6 3.500 10 4 12 7.500 14 4 18 3.500 20 6.500c2 3.500 1 7.500-8 14.500z"/><path d="M12 21C3 14 2 10 4 6.500 6 3.500 10 4 12 7.500 14 4 18 3.500 20 6.500c2 3.500 1 7.500-8 14.500z"/>',
+  colour: '<circle class="r" cx="12" cy="7.500" r="5"/><circle class="g" cx="7" cy="16" r="5"/><circle class="y" cx="17" cy="16" r="5"/>',
+  handwork: [[12, 3], [7.5, 7.5], [16.5, 7.5], [3, 12], [12, 12], [21, 12], [7.5, 16.5], [16.5, 16.5], [12, 21]].map((d) => dot(...d)).join(''),
+};
+const mark = (slug) => { if (!MARK[slug]) throw new Error(`no mark for ${slug}`); return `<svg class="si" viewBox="0 0 24 24" aria-hidden="true">${MARK[slug]}</svg>`; };
 const city = (slug) => CITIES.find((c) => c.slug === slug) ?? (() => { throw new Error(`unknown city ${slug}`); })();
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 const ext = (u, label, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${u}" target="_blank" rel="noopener nofollow">${label}</a>`;
@@ -12,14 +23,14 @@ const linkName = (u) => /instagram\.com/.test(u) ? 'Instagram' : T('官网', 'We
 
 // The page only carries the list; site.js draws the photo in the browser, so a picture that disappears elsewhere never becomes a broken image here.
 const shot = (a) => { const f = fam(a.styles[0]);
-  const work = (a.work ?? []).map((w) => ({ ...(w.ig ? { ig: w.ig } : { img: w.img, by: host(a.url) }), s: w.styles, zh: w.alt[0], en: w.alt[1], ...(w.flash ? { flash: 1 } : {}) }));
+  const work = (a.work ?? []).map((w) => ({ ...(w.ig ? { ig: w.ig, h: w.h } : { img: w.img, by: host(a.url) }), s: w.styles, zh: w.alt[0], en: w.alt[1], ...(w.flash ? { flash: 1 } : {}) }));
   return `<div class="shot" data-want="${f.slug}" data-work="${JSON.stringify(work).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"><div class="in" data-specimen="${f.kind}"></div></div>`; };
 const card = (a, root) => `<li class="who" data-city="${a.city}" data-styles="${a.styles.join(' ')}">
           ${shot(a)}
           <div class="who-b">
             <h3>${a.page ? `<a href="${root}artists/${a.page}/">${a.name}</a>` : a.name}</h3>
             <p class="who-at mono">${T(city(a.city).short[0], city(a.city).short[1])}${a.area ? ` · ${a.area}` : ''}</p>
-            <p class="who-tags">${a.styles.map((s) => `<span class="tag" data-tag="${s}">${T(...fam(s).name)}</span>`).join('')}</p>
+            <p class="who-tags">${a.styles.map((s) => `<span class="tag" data-tag="${s}">${mark(s)}${T(...fam(s).name)}</span>`).join('')}</p>
             <p class="who-rm">${a.price ? T(...a.price) : `<span class="muted">${T('没查到公开价钱', 'No public price found')}</span>`}</p>
             <p class="who-go">${a.url ? ext(a.url, linkName(a.url), 'btn solid') : ''}${a.page ? btn(`${root}artists/${a.page}/`, '看档案', 'Profile') : ''}</p>
             <details class="fold"><summary>${T('来源', 'Sources')}</summary><p>${T(...a.says)}</p><p>${a.src.map((u) => ext(u, host(u))).join(' · ')}<br>${T(`${READ} 读取${a.dated ? `，资料日期 ${a.dated}` : ''}`, `Read ${READ}${a.dated ? `; source dated ${a.dated}` : ''}`)}</p></details>
@@ -61,7 +72,7 @@ export const buildFind = (send) => {
     if (here.length < 3) { console.warn(`skipped artists/${c.slug}: only ${here.length} listed, needs 3`); continue; }
     const groups = FAM.map((f) => [f, here.filter((a) => a.styles.includes(f.slug))]).filter(([, r]) => r.length);
     const body = crumb(root, T(...c.short)) + head([`${c.short[0]}纹身：谁做哪一种`, `Tattoo artists in ${c.short[1]}, by style`], [`${here.length} 家，${groups.length} 类风格。`, `${here.length} listed, ${groups.length} style families.`])
-      + `<nav class="jump" aria-label="Styles">${groups.map(([f, r]) => `<a class="chip" href="#${f.slug}">${T(...f.name)} ${r.length}</a>`).join('')}</nav>${UNCHECKED}`
+      + `<nav class="jump" aria-label="Styles">${groups.map(([f, r]) => `<a class="chip" href="#${f.slug}">${mark(f.slug)}${T(...f.name)} ${r.length}</a>`).join('')}</nav>${UNCHECKED}`
       + groups.map(([f, r], i) => `
     <section class="sec" id="${f.slug}"><div class="sec-head"><p class="sec-no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p><h2>${T(...f.name)}</h2></div>
       ${list(r.map((a) => ({ ...a, styles: [f.slug, ...a.styles.filter((s) => s !== f.slug)] })), root)}
@@ -81,7 +92,7 @@ export const buildFind = (send) => {
         <p class="kicker mono">${T('吉隆坡 · Pandan Perdana', 'Kuala Lumpur · Pandan Perdana')}</p>
         <h1>Nick Tattoo Studio</h1>
         ${P('细线、花卉与 Brushwork，也做 Freehand。私人工作室，先预约。', 'Fine line, floral and brushwork, also freehand. Private studio, by appointment.', 'standfirst')}
-        <p class="who-tags"><a class="tag" href="${root}styles/fine-line/">${T('细线类', 'Fine line')}</a><a class="tag" href="${root}styles/oriental/">${T('东方类', 'Oriental')}</a>${ask(26, '还有别的？', 'Any other?')}</p>
+        <p class="who-tags"><a class="tag" href="${root}styles/fine-line/">${mark('fine-line')}${T('细线类', 'Fine line')}</a><a class="tag" href="${root}styles/oriental/">${mark('oriental')}${T('东方类', 'Oriental')}</a>${ask(26, '还有别的？', 'Any other?')}</p>
         <p class="cta"><a class="btn solid" href="https://www.instagram.com/nick.ink_/" target="_blank" rel="noopener">Instagram</a>${ask(3, 'WhatsApp？', 'WhatsApp?')}</p>
       </div>
       <dl class="nums">

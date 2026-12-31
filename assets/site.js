@@ -135,8 +135,8 @@
     /* the drawing stays until the photo is really there, so a slow embed is never a white hole */
     art.hidden = false;
     m.addEventListener('load', function () { b.classList.add('in'); if (box.contains(b)) art.hidden = true; });
-    /* Instagram lays its embed out at 326px; scale that to the card so no strip is left over */
-    if (w.ig) { var fit = function () { if (box.clientWidth) b.style.setProperty('--k', box.clientWidth / 326); }; fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(b); }
+    /* Instagram lays its embed out at 326px with a 54px bar on top; fill the card with the photo alone */
+    if (w.ig) { var fit = function () { var W = box.clientWidth, H = box.clientHeight, k = Math.max(W / 326, H / w.h); if (W) m.style.transform = 'translate(' + (W - 326 * k) / 2 + 'px,' + ((H - w.h * k) / 2 - 54 * k) + 'px) scale(' + k + ')'; }; fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(b); }
     box.append(b);
   }
   document.querySelectorAll('.shot').forEach(function (box) { if (!box.closest('[data-find]')) shoot(box, box.dataset.want); });
